@@ -74,7 +74,7 @@
   <header class="hud-top" id="hud-top"><div class="hud-eyebrow">Made only for Shariyaa</div><h1 class="hud-title">The Universe of Us</h1></header>
   <div class="hud-bottom" id="hud-bottom">
     <div class="hud-save-sun">Explore our universe, my love, but save the Sun for last. The most special part of my heart is waiting for you there.</div>
-    <div class="hud-hint"><span class="hud-dot"></span><span>Drag · Pinch to zoom · Tap any planet</span></div>
+    <div class="hud-hint"><span class="hud-dot"></span><span>Drag · zoom · Tap any planet</span></div>
     <div class="dock"><button class="dock-btn" id="reset-view">Our Sun</button></div>
   </div>
   <div class="chapter-overlay" id="chapter-overlay" role="dialog" aria-modal="true">
@@ -386,15 +386,18 @@
       if(ch.hasCounter){
         extraEl.innerHTML=`<div class="counter-box"><div class="counter-label">Loving you for</div><div class="counter-grid"><div class="counter-unit"><div class="counter-num" id="cnt-days">00</div><div class="counter-word">Days</div></div><div class="counter-unit"><div class="counter-num" id="cnt-hours">00</div><div class="counter-word">Hours</div></div><div class="counter-unit"><div class="counter-num" id="cnt-mins">00</div><div class="counter-word">Mins</div></div><div class="counter-unit"><div class="counter-num" id="cnt-secs">00</div><div class="counter-word">Secs</div></div></div><div class="counter-since">Since January 2, 2026 · 12:00 AM IST</div></div>`;
         updateCounterDOM(); counterTimer=setInterval(updateCounterDOM,1000); bodyEl.textContent=ch.body;
-      } else if(ch.isSecretFinale){
+        
+          } else if(ch.isSecretFinale){
         bodyEl.textContent=ch.body;
         extraEl.innerHTML=`<div class="secret-wrap"><button class="secret-btn" id="take-me-sun-btn">Take Me to the Sun</button></div>`;
+        card.appendChild(extraEl);
         document.getElementById('take-me-sun-btn').addEventListener('click',()=>{
           closeChapter();
           controls.target.set(0, 0, 0);
           targetCamPos = new THREE.Vector3(0, 2.5, 13.5);
           setTimeout(()=>openChapter('sun'), 420);
         });
+
       } else { bodyEl.textContent=ch.body; }
       card.scrollTop = 0;
       overlay.classList.add('open');
