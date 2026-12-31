@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Universe of Us</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080510;color:#fff;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:radial-gradient(ellipse at 50% 35%,#39204e 0%,#160e2b 42%,#080510 85%)}
+button{font:inherit;color:inherit;cursor:pointer}
+.screen{min-height:100vh;padding:24px 18px;display:none}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#intro{text-align:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;color:#e3b8ed;text-transform:uppercase}
+h1{font-size:clamp(38px,10vw,76px);font-weight:normal;line-height:1.05;margin:20px 0;background:linear-gradient(135deg,#fff,#f4b5df,#c7a3ff);color:transparent;background-clip:text}
+p{line-height:1.7}
+.sub{color:#dfcce8;max-width:480px}
+.action{border:1px solid #d7a4ef;border-radius:30px;background:linear-gradient(135deg,#693f86,#ad528e);padding:14px 26px;margin:14px 0;box-shadow:0 0 24px #c06bf155}
+.orbit{width:100px;height:100px;border:1px solid #db9cff;border-radius:50%;box-shadow:0 0 35px #c88dff,inset 0 0 25px #c88dff;animation:float 4s ease-in-out infinite;position:relative}
+.orbit:after{content:"";position:absolute;inset:28px -20px;border:2px solid #e6c2ff;border-radius:50%;transform:rotate(-28deg)}
+@keyframes float{50%{transform:translateY(-8px)}}
+#universe{justify-content:flex-start;text-align:center}
+#universe h1{font-size:clamp(34px,8vw,60px)}
+.space{width:100%;max-width:800px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px 12px;margin:20px auto}
+.planet{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
+.ball{display:block;width:clamp(65px,20vw,115px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,var(--light),var(--c) 43%,#100b20 90%);box-shadow:0 0 24px var(--c),inset -12px -9px 18px #0008;animation:float 5s ease-in-out infinite;position:relative}
+.ball:after{content:"";position:absolute;inset:8%;border-radius:50%;background:repeating-linear-gradient(155deg,transparent 0 10px,#ffffff18 12px 15px,transparent 18px 25px)}
+.planet:nth-child(even) .ball{animation-delay:-2s}
+.planet span:last-child{font-size:15px;color:#f5e3ff}
+.heartbtn{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 30px}
+.heart{font-size:100px;color:#ff81bd;line-height:1;filter:drop-shadow(0 0 20px #ff399a);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+#detail{justify-content:flex-start}
+.panel{width:100%;max-width:620px;border:1px solid #ffffff30;background:#20132dd9;border-radius:24px;padding:24px;box-shadow:0 15px 60px #0006;margin:20px 0}
+.panel h2{font-size:32px;font-weight:normal;color:#f2c5eb}
+.panel p{white-space:pre-line;color:#f2e5f6;font-size:18px}
+.back{background:#ffffff12;border:1px solid #ffffff40;border-radius:24px;padding:10px 20px;align-self:flex-start}
+#counter{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.unit{background:#ffffff10;border-radius:14px;padding:16px;text-align:center}
+.unit b{display:block;font-size:30px;color:#f5b7e1}
+.unit small{color:#e1c8e8}
+.envelope{width:100%;padding:16px;margin:8px 0;background:#ffffff0c;border:1px solid #bd87ca66;border-radius:12px;text-align:left}
+#letter{border-color:#ff91c5;background:linear-gradient(145deg,#341c38,#1c122b)}
+footer{color:#bda4c9;font:12px Arial,sans-serif;letter-spacing:2px;margin:22px 0}
+@media(min-width:650px){.space{grid-template-columns:repeat(4,1fr)}#counter{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<section id="intro" class="screen active">
+<div class="orbit"></div>
+<p class="eyebrow">A universe made for you</p>
+<h1>The Universe<br>of Us</h1>
+<p class="sub">Among billions of stars and infinite possibilities, somehow, I found you.</p>
+<button class="action" onclick="show('universe')">Enter Our Universe ✧</button>
+<footer>02 · 01 · 2026</footer>
+</section>
+<section id="universe" class="screen">
+<p class="eyebrow">Our little infinity</p>
+<h1>Our Universe</h1>
+<p class="sub">Explore the eight planets. Every one holds a piece of our story.</p>
+<button class="heartbtn" onclick="openHeart()">
+<span class="heart">♥</span>
+<span>Happy Anniversary</span>
+</button>
+<div class="space" id="planets"></div>
+<footer>MADE WITH LOVE</footer>
+</section>
+<section id="detail" class="screen">
+<button class="back" onclick="show('universe')">← Back to Universe</button>
+<div class="panel" id="content"></div>
+</section>
+<script>
+const planets=[
+{title:"Our Beginning",c:"#3776d8",light:"#b8e8ff",body:"Every beautiful story has a beginning. Ours began on 2 January 2026, a date that will always have a special place in my heart.\n\nThat was the beginning of our little infinity."},
+{title:"Your Beauty",c:"#ed65a5",light:"#ffd4eb",body:"There is a beauty in you that goes beyond anything a photograph could capture. Your smile, your kindness and the little things that make you who you are."},
+{title:"Our Memories",c:"#e6ad47",light:"#fff1bd",body:"Some moments become memories. Others become a part of who we are.\n\nEvery conversation, every laugh and every little moment with you means more than words can explain."},
+{title:"Things I Love",c:"#9d62e5",light:"#e4c8ff",body:"I love your smile.\nI love the way you care.\nI love our conversations.\nI love the little things you do without even noticing.\nMost of all, I love being with you."},
+{title:"Open When",c:"#d43c65",light:"#ffb0bb",body:""},
+{title:"Our Future",c:"#21a9ad",light:"#a1f7ec",body:"More adventures. More laughter. More beautiful places to discover together.\n\nI hope our future is filled with patience, happiness and countless memories we can call our own."},
+{title:"Our Forever Counter",c:"#e97b32",light:"#ffe0a8",body:"Every second since our story began."},
+{title:"Secret Surprise",c:"#8993bd",light:"#f0e7ff",body:"You found the secret planet.\n\nOut of all the stars in this universe, you will always be my favourite.\n\nThis little universe was made for you."}
+];
+const letters=[
+["When you miss me","Close your eyes and remember our happiest moments. Even when we are apart, you are never far from my thoughts."],
+["When you feel sad","You do not have to pretend to be okay. Take your time. You deserve kindness, comfort and peace."],
+["When you need reassurance","You are special to me, not because you are perfect, but because you are you."],
+["When you want to smile","Somewhere in this universe, there is someone smiling just because they thought of you."]
+];
+const content=document.getElementById("content");
+let timer;
+function show(id){
+clearInterval(timer);
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+planets.forEach((p,i)=>{
+const b=document.createElement("button");
+b.className="planet";
+b.style.setProperty("--c",p.c);
+b.style.setProperty("--light",p.light);
+b.innerHTML='<span class="ball"></span><span>0'+(i+1)+'. '+p.title+'</span>';
+b.onclick=()=>openPlanet(i);
+document.getElementById("planets").appendChild(b);
+});
+function openPlanet(i){
+const p=planets[i];
+show("detail");
+content.id="content";
+content.innerHTML='<div class="eyebrow">Planet 0'+(i+1)+'</div><h2>'+p.title+'</h2>';
+if(i===4){
+letters.forEach((l)=>{
+const b=document.createElement("button");
+b.className="envelope";
+b.textContent="✉ "+l[0];
+b.onclick=()=>{
+let old=b.nextElementSibling;
+if(old&&old.className==="lettertext"){old.remove();return}
+let t=document.createElement("p");
+t.className="lettertext";
+t.textContent=l[1];
+b.after(t);
+};
+content.appendChild(b);
+});
+}else{
+const t=document.createElement("p");
+t.textContent=p.body;
+content.appendChild(t);
+}
+if(i===6){
+const c=document.createElement("div");
+c.id="counter";
+content.appendChild(c);
+updateCounter();
+timer=setInterval(updateCounter,1000);
+}
+}
+function updateCounter(){
+const start=new Date("2026-01-02T00:00:00+05:30").getTime();
+let s=Math.max(0,Math.floor((Date.now()-start)/1000));
+const values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+const names=["Days","Hours","Minutes","Seconds"];
+const c=document.getElementById("counter");
+if(c)c.innerHTML=values.map((v,i)=>'<div class="unit"><b>'+v+'</b><small>'+names[i]+'</small></div>').join("");
+}
+function openHeart(){
+show("detail");
+content.innerHTML='<div id="letter" style="text-align:center"><div class="heart">♥</div><div class="eyebrow">02 · 01 · 2026</div><h2>Happy Anniversary, My Love</h2><p>One year, countless memories, and a universe of feelings that words can barely explain.\n\nThank you for being a beautiful part of my life. Every moment with you is a treasure I will always carry.\n\nIf I could live a thousand different lives, I would still choose to find you in every single one.\n\nHere is to our story, our memories, and all the beautiful moments still waiting for us.\n\nI love you.</p></div>';
+}
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+stars=Array.from({length:140},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,a:Math.random()*6.28}));
+}
+resize();
+addEventListener("resize",resize);
+function draw(t){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.fillStyle="rgba(240,220,255,"+(.5+.35*Math.sin(t*.001+s.a))+")";
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
