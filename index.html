@@ -62,7 +62,7 @@
   <header class="hud-top" id="hud-top"><div class="hud-eyebrow">Made only for Shariyaa</div><h1 class="hud-title">Our Universe</h1></header>
   <div class="hud-bottom" id="hud-bottom">
     <div class="hud-hint"><span class="hud-dot"></span><span>Drag · Pinch to zoom · Tap any planet</span></div>
-    <div class="dock"><button class="dock-btn" id="zoom-out" aria-label="Zoom out">-</button><button class="dock-btn" id="reset-view">Our Sun</button><button class="dock-btn" id="zoom-in" aria-label="Zoom in">+</button></div>
+    <div class="dock"><button class="dock-btn" id="reset-view">Our Sun</button></div>
   </div>
   <div class="chapter-overlay" id="chapter-overlay" role="dialog" aria-modal="true">
     <div class="chapter-card" id="chapter-card">
@@ -85,16 +85,67 @@
         title: 'Heart',
         accent: '#ffbe6b',
         glow: 'rgba(255, 164, 66, 0.30)',
-        body: `I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life—then I confessed to you, and my whole world became bright. You became my universe and my life. You gave me the happiest moments of my life and made my life so much better. I love you so much, Shariyaa, and I hope you are with me forever.\n\nHappiest anniversary, babyyyyy — every single day with you feels like the warmth that keeps my whole world turning, and no matter how much time passes, my heart will always belong to you.\n\nI love you babyy`
+        body: `I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life—then I confessed to you, and my whole world became bright. I wanted to die, I wanted to run, I wanted to disappear. I was barely surviving, but you gave me hope and encouraged me to live.\n\nYou became my universe and my life. You gave me the happiest moments of my life and made my life so much better. She is like an ocean, vast yet beautiful—and you love me, which is one thing I'm grateful for in my life.\n\nHappiest anniversary, babyyyyy — every single day with you feels like the warmth that keeps my whole world turning, and no matter how much time passes, my heart will always belong to you.\n\nI love you babyy`
       },
-      mercury: { planet: 'Mercury', title: 'Our Beginning', accent: '#cfc9c0', glow: 'rgba(195, 190, 180, 0.22)', body: `My life came to light the day we began to love each other. I never wanted to talk to anyone except you. You are my sweetest baby girl. I love you so much, and I hope our beginning never sees its end.\n\nFrom the very first spark between us, everything quiet in my world found its meaning, and I still fall for the way our story started all over again.` },
-      venus: { planet: 'Venus', title: 'Your Beauty', accent: '#f5cfa0', glow: 'rgba(245, 200, 130, 0.25)', body: `Her hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous. The way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.\n\nShe doesn't seem like she stepped out of poetry; she herself is poetry.\n\nFrom afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility. Her hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. The beauty of her would amaze all the other creations of God.\nNo doubt, she is the finest work of God.\nI love you so muchh.` },
-      earth: { planet: 'Earth', title: 'Our Memories', accent: '#6ec4ff', glow: 'rgba(82, 178, 255, 0.25)', body: `I laughed so much when I shared about "Mahasin's motions"—we laughed together and enjoyed together.\n\nMy best memory of ours and of my life is January 2, 2026, which made my life the brightest.` },
-      mars: { planet: 'Mars', title: 'My Promise', accent: '#f08762', glow: 'rgba(235, 112, 74, 0.26)', body: `My promise is that I will be yours forever—I will love you forever, marry you one day, and stay by your side until the very end, even dying with you if that is what forever means.\n\nNo matter what seasons change or how heavy life gets, I am not walking away. I want to build a real life with you, take your name as my wife, and keep choosing you in every lifetime.` },
-      jupiter: { planet: 'Jupiter', title: 'Things I Love About You', accent: '#e2b285', glow: 'rgba(222, 165, 110, 0.24)', body: `I hate a lot of things, but I don't particularly like anything except you. You are the woman I love. I love your hair, I love your voice, I love your sneezes, I love your cough, I love your breath, I love every inch of you. I love when you command me, I love when you get angry, and I love when you get sad and I have to make you happy. I love YOU.` },
-      saturn: { planet: 'Saturn', title: 'Our Future', accent: '#ebd09a', glow: 'rgba(235, 202, 138, 0.24)', body: `I imagined our whole future and marriage together—how we will build our home and our marriage, and how we will tour around the world and go to your favorite place, Istanbul. I hope we have the happiest marriage and death together.` },
-      uranus: { planet: 'Uranus', title: 'Infinity Love', accent: '#82eaf2', glow: 'rgba(110, 226, 238, 0.25)', hasCounter: true, body: `Every second ticking up on this counter is proof that loving you isn't a phase—it's my permanent gravity. Even if time stretches past forever, my love for you will still be reaching further.` },
-      neptune: { planet: 'Neptune', title: 'Secret Surprise', accent: '#7aa6ff', glow: 'rgba(92, 140, 255, 0.28)', isSecret: true, intro: `You traveled all the way to the edge of our universe to find this hidden planet. Tap below when you're ready to unlock what's waiting inside.`, body: `(Reserved for Shariyaa's edit — add your secret surprise message here whenever you're ready.)` }
+      mercury: {
+        planet: 'Mercury',
+        title: 'Our Beginning',
+        accent: '#cfc9c0',
+        glow: 'rgba(195, 190, 180, 0.22)',
+        body: `My life came to light the day we began to love each other. I never wanted to talk to anyone except you. You are my sweetest baby girl. I love you so much, and I hope our beginning never sees its end.\n\nI thought girls like you only existed in fiction or dreams, and you proved me wrong. One of my favorite habits of yours is how you proved me wrong in so many things. From the very first spark between us, everything quiet in my world found its meaning, and I still fall for the way our story started all over again.`
+      },
+      venus: {
+        planet: 'Venus',
+        title: 'Your Beauty',
+        accent: '#f5cfa0',
+        glow: 'rgba(245, 200, 130, 0.25)',
+        body: `She is like an ocean, vast yet beautiful. Her presence is enchanting, her personality is charming. Sometimes I feel like I'm talking to a dream, and if she is a dream, I never want to wake up. I keep falling for her again and again.\n\nHer hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous. The way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.\n\nShe doesn't seem like she stepped out of poetry; she herself is poetry. From afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility. Her hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. The beauty of her would amaze all the other creations of God. No doubt, she is the finest work of God.\n\nI love you so muchh.`
+      },
+      earth: {
+        planet: 'Earth',
+        title: 'Our Memories',
+        accent: '#6ec4ff',
+        glow: 'rgba(82, 178, 255, 0.25)',
+        body: `I laughed so much when I shared about "Mahasin's motions"—we laughed together and enjoyed together.\n\nMy best memory of ours and of my life is January 2, 2026, which made my life the brightest. Before that, I needed a place to stay even though I had a home, and you became the ground I could finally stand on without falling apart.`
+      },
+      mars: {
+        planet: 'Mars',
+        title: 'My Promise',
+        accent: '#f08762',
+        glow: 'rgba(235, 112, 74, 0.26)',
+        body: `My promise is that I will be yours forever—I will love you forever, marry you one day, and stay by your side until the very end, even dying with you if that is what forever means.\n\nYou sheltered me, you held me, helped me, covered me, loved me, embraced me, encouraged me. No matter what seasons change or how heavy life gets, I am not walking away. I want to build a real life with you, take your name as my wife, and keep choosing you in every lifetime.`
+      },
+      jupiter: {
+        planet: 'Jupiter',
+        title: 'Things I Love About You',
+        accent: '#e2b285',
+        glow: 'rgba(222, 165, 110, 0.24)',
+        body: `I hate a lot of things, but I don't particularly like anything except you. You are the woman I love. I love your hair, I love your voice, I love your sneezes, I love your cough, I love your breath, I love every inch of you. I love when you command me, I love when you get angry, and I love when you get sad and I have to make you happy.\n\nYou became another mother to me. You understood me where my family didn't, and I love the way you prove my doubts wrong every single time. I love YOU.`
+      },
+      saturn: {
+        planet: 'Saturn',
+        title: 'Our Future',
+        accent: '#ebd09a',
+        glow: 'rgba(235, 202, 138, 0.24)',
+        body: `I imagined our whole future and marriage together—how we will build our home and our marriage, and how we will tour around the world and go to your favorite place, Istanbul. I hope we have the happiest marriage and death together.\n\nI still can't believe I get to wake up next to a dream that actually stayed. Every place we visit will only feel real because you're holding my hand.`
+      },
+      uranus: {
+        planet: 'Uranus',
+        title: 'Infinity Love',
+        accent: '#82eaf2',
+        glow: 'rgba(110, 226, 238, 0.25)',
+        hasCounter: true,
+        body: `Every second ticking up on this counter is proof that loving you isn't a phase—it's my permanent gravity. Even if time stretches past forever, my love for you will still be reaching further.\n\nI keep falling for you again and again, and being loved by you is one thing I will be grateful for in my life until my last breath.`
+      },
+      neptune: {
+        planet: 'Neptune',
+        title: 'Secret Surprise',
+        accent: '#7aa6ff',
+        glow: 'rgba(92, 140, 255, 0.28)',
+        isSecret: true,
+        intro: `You traveled all the way to the edge of our universe to find this hidden planet. Tap below when you're ready to unlock what's waiting inside.`,
+        body: `If you're a dream, I never want to wake up—and thank you for saving me when I wanted to disappear. (Reserved for Shariyaa's edit — add your secret surprise message here whenever you're ready.)`
+      }
     };
 
     const container = document.getElementById('canvas-container');
@@ -289,8 +340,6 @@
     overlay.addEventListener('click',(e)=>{if(e.target===overlay)closeChapter();});
 
     let targetCamPos=null;
-    document.getElementById('zoom-in').addEventListener('click',()=>{const d=camera.position.clone().sub(controls.target).multiplyScalar(0.8);targetCamPos=controls.target.clone().add(d.normalize().multiplyScalar(THREE.MathUtils.clamp(d.length(),controls.minDistance,controls.maxDistance)));});
-    document.getElementById('zoom-out').addEventListener('click',()=>{const d=camera.position.clone().sub(controls.target).multiplyScalar(1.24);targetCamPos=controls.target.clone().add(d.normalize().multiplyScalar(THREE.MathUtils.clamp(d.length(),controls.minDistance,controls.maxDistance)));});
     document.getElementById('reset-view').addEventListener('click',()=>{targetCamPos=DEFAULT_CAM_POS.clone();});
 
     const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
@@ -303,8 +352,8 @@
       const hits=raycaster.intersectObjects(interactables,false);
       if(hits.length>0&&hits[0].object.userData.id)openChapter(hits[0].object.userData.id);
     });
-
-  const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
+    
+const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
