@@ -12,29 +12,29 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
     #canvas-container { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
-    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at center, transparent 44%, rgba(0, 0, 0, 0.62) 100%); }
+    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at center, transparent 44%, rgba(0, 0, 0, 0.58) 100%); }
     .hud-top { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 5; text-align: center; pointer-events: none; padding: 0 20px; transition: opacity 0.5s ease; }
     .hud-eyebrow { font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: rgba(246, 242, 235, 0.6); margin-bottom: 5px; }
     .hud-title { font-family: 'Cinzel', serif; font-size: clamp(20px, 5vw, 32px); font-weight: 500; letter-spacing: 0.14em; color: #fffaf0; text-shadow: 0 0 28px rgba(255, 198, 122, 0.42); }
     .hud-bottom { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity 0.45s ease; }
-    .hud-hint { pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(8, 10, 18, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(246, 242, 235, 0.76); white-space: nowrap; }
+    .hud-hint { pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(8, 10, 18, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(246, 242, 235, 0.78); white-space: nowrap; }
     .hud-dot { width: 5px; height: 5px; border-radius: 50%; background: #ffcf86; box-shadow: 0 0 10px #ffcf86; }
     .dock { display: flex; align-items: center; gap: 8px; }
-    .dock-btn { height: 36px; min-width: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(10, 13, 24, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff8eb; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; }
-    .dock-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.16); }
+    .dock-btn { height: 38px; min-width: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(10, 13, 24, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff8eb; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; }
+    .dock-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.18); }
     #labels-layer { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-    .planet-label { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: transform, opacity; transition: opacity 0.25s ease; }
-    .planet-label-name { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 250, 240, 0.92); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98); white-space: nowrap; }
-    .planet-label-chapter { font-size: 9px; letter-spacing: 0.08em; color: rgba(255, 226, 178, 0.72); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98); margin-top: 2px; white-space: nowrap; }
-    .chapter-overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom)); background: rgba(2, 3, 8, 0.65); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
+    .planet-label { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: transform, opacity; transition: opacity 0.2s ease; }
+    .planet-label-name { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 250, 240, 0.94); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98); white-space: nowrap; }
+    .planet-label-chapter { font-size: 9px; letter-spacing: 0.08em; color: rgba(255, 226, 178, 0.76); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98); margin-top: 2px; white-space: nowrap; }
+    .chapter-overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom)); background: rgba(2, 3, 8, 0.68); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
     .chapter-overlay.open { opacity: 1; pointer-events: auto; }
-    .chapter-card { position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 26px; padding: 34px 26px 30px; background: radial-gradient(circle at 50% -10%, var(--card-glow, rgba(255, 188, 105, 0.22)), transparent 58%), linear-gradient(165deg, rgba(16, 18, 30, 0.93), rgba(7, 8, 15, 0.97)); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: translateY(28px) scale(0.95); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); user-select: text; -webkit-user-select: text; }
+    .chapter-card { position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 26px; padding: 34px 26px 32px; background: radial-gradient(circle at 50% -10%, var(--card-glow, rgba(255, 188, 105, 0.22)), transparent 58%), linear-gradient(165deg, rgba(16, 18, 30, 0.95), rgba(7, 8, 15, 0.98)); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: translateY(28px) scale(0.95); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); user-select: text; -webkit-user-select: text; }
     .chapter-overlay.open .chapter-card { transform: translateY(0) scale(1); }
-    .close-btn { position: sticky; top: 0; float: right; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(12, 14, 24, 0.8); color: #fff; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .close-btn { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(14, 17, 29, 0.88); color: #fff; font-size: 21px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
     .chapter-planet-tag { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--card-accent, #f3c478); margin-bottom: 10px; display: inline-block; }
-    .chapter-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 6vw, 34px); font-weight: 500; letter-spacing: 0.06em; line-height: 1.2; color: #fffaf2; margin-bottom: 18px; clear: both; }
+    .chapter-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 6vw, 34px); font-weight: 500; letter-spacing: 0.06em; line-height: 1.2; color: #fffaf2; margin-bottom: 18px; padding-right: 44px; }
     .chapter-divider { width: 56px; height: 1px; background: linear-gradient(90deg, var(--card-accent, #f3c478), transparent); margin-bottom: 22px; }
-    .chapter-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 4.6vw, 22px); line-height: 1.72; color: rgba(248, 243, 234, 0.93); white-space: pre-line; }
+    .chapter-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 4.6vw, 22px); line-height: 1.72; color: rgba(248, 243, 234, 0.94); white-space: pre-line; }
     .counter-box { margin: 18px 0 24px; padding: 20px 14px; border-radius: 18px; background: linear-gradient(145deg, rgba(114, 224, 232, 0.09), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(130, 230, 238, 0.24); text-align: center; }
     .counter-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(162, 238, 245, 0.85); margin-bottom: 14px; }
     .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -80,7 +80,13 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     const CHAPTERS = {
-      sun: { planet: 'Sun', title: 'Heart', accent: '#ffbe6b', glow: 'rgba(255, 164, 66, 0.30)', body: `I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life—then I confessed to you, and my whole world became bright. You became my universe and my life. You gave me the happiest moments of my life and made my life so much better. I love you so much, Shariyaa, and I hope you are with me forever.\n\nHappiest anniversary, babyyyyy—every single day with you feels like the warmth that keeps my whole world turning, and no matter how much time passes, my heart will always belong to you.` },
+      sun: {
+        planet: 'Sun',
+        title: 'Heart',
+        accent: '#ffbe6b',
+        glow: 'rgba(255, 164, 66, 0.30)',
+        body: `I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life—then I confessed to you, and my whole world became bright. You became my universe and my life. You gave me the happiest moments of my life and made my life so much better. I love you so much, Shariyaa, and I hope you are with me forever.\n\nHappiest anniversary, babyyyyy — every single day with you feels like the warmth that keeps my whole world turning, and no matter how much time passes, my heart will always belong to you.\n\nI love you babyy`
+      },
       mercury: { planet: 'Mercury', title: 'Our Beginning', accent: '#cfc9c0', glow: 'rgba(195, 190, 180, 0.22)', body: `My life came to light the day we began to love each other. I never wanted to talk to anyone except you. You are my sweetest baby girl. I love you so much, and I hope our beginning never sees its end.\n\nFrom the very first spark between us, everything quiet in my world found its meaning, and I still fall for the way our story started all over again.` },
       venus: { planet: 'Venus', title: 'Your Beauty', accent: '#f5cfa0', glow: 'rgba(245, 200, 130, 0.25)', body: `Her hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous. The way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.\n\nShe doesn't seem like she stepped out of poetry; she herself is poetry.\n\nFrom afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility. Her hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. The beauty of her would amaze all the other creations of God.\nNo doubt, she is the finest work of God.\nI love you so muchh.` },
       earth: { planet: 'Earth', title: 'Our Memories', accent: '#6ec4ff', glow: 'rgba(82, 178, 255, 0.25)', body: `I laughed so much when I shared about "Mahasin's motions"—we laughed together and enjoyed together.\n\nMy best memory of ours and of my life is January 2, 2026, which made my life the brightest.` },
@@ -96,21 +102,25 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x020307);
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const DEFAULT_CAM_POS = new THREE.Vector3(0, 26, 62);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0, 28, 66);
     camera.position.copy(DEFAULT_CAM_POS);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.24;
+    renderer.toneMappingExposure = 1.32;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.055; controls.enablePan = false; controls.minDistance = 8.5; controls.maxDistance = 135; controls.rotateSpeed = 0.65; controls.zoomSpeed = 0.85;
-    const sunLight = new THREE.PointLight(0xffe4ba, 6.2, 320, 0.35);
+
+    const sunLight = new THREE.PointLight(0xffe9c7, 8.5, 360, 0.25);
     sunLight.position.set(0, 0, 0);
     scene.add(sunLight);
-    scene.add(new THREE.AmbientLight(0x161e36, 0.34));
+    scene.add(new THREE.AmbientLight(0x4b5d8a, 0.95));
+    const rimLight = new THREE.DirectionalLight(0xa8c6ff, 0.85);
+    rimLight.position.set(-40, 50, 45);
+    scene.add(rimLight);
 
     function seededRandom(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
     function createCanvasTex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
@@ -144,35 +154,35 @@
           const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#ff8d1e'); g.addColorStop(0.5,'#ffc652'); g.addColorStop(1,'#ff7b14'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
           for (let i=0;i<1100;i++) { const x=rnd()*w,y=rnd()*h,r=4+rnd()*36,rg=ctx.createRadialGradient(x,y,0,x,y,r); rg.addColorStop(0,rnd()>0.42?'rgba(255,248,200,0.45)':'rgba(195,62,8,0.36)'); rg.addColorStop(1,'rgba(255,135,18,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
         } else if (type === 'mercury') {
-          ctx.fillStyle='#8b8680'; ctx.fillRect(0,0,w,h);
-          for (let i=0;i<700;i++) { ctx.fillStyle=rnd()>0.5?'rgba(205,200,192,0.18)':'rgba(54,50,46,0.34)'; ctx.beginPath(); ctx.arc(rnd()*w,rnd()*h,2+rnd()*18,0,Math.PI*2); ctx.fill(); }
+          ctx.fillStyle='#a8a29c'; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<700;i++) { ctx.fillStyle=rnd()>0.5?'rgba(235,230,222,0.24)':'rgba(70,65,60,0.34)'; ctx.beginPath(); ctx.arc(rnd()*w,rnd()*h,2+rnd()*18,0,Math.PI*2); ctx.fill(); }
         } else if (type === 'venus') {
-          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#c89e64'); g.addColorStop(0.5,'#edd09b'); g.addColorStop(1,'#b5864e'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-          for (let i=0;i<160;i++) { ctx.fillStyle=rnd()>0.5?'rgba(255,238,202,0.18)':'rgba(155,102,48,0.18)'; ctx.fillRect(0,rnd()*h,w,6+rnd()*28); }
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#d9b176'); g.addColorStop(0.5,'#f7dfa9'); g.addColorStop(1,'#c7975c'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<160;i++) { ctx.fillStyle=rnd()>0.5?'rgba(255,246,220,0.22)':'rgba(168,112,56,0.18)'; ctx.fillRect(0,rnd()*h,w,6+rnd()*28); }
         } else if (type === 'earth') {
-          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#e6f2ff'); g.addColorStop(0.08,'#154c96'); g.addColorStop(0.5,'#0d3b7d'); g.addColorStop(0.92,'#154c96'); g.addColorStop(1,'#e6f2ff'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-          for (let i=0;i<140;i++) { ctx.fillStyle=rnd()>0.25?'rgba(48,136,78,0.86)':'rgba(176,152,102,0.72)'; ctx.beginPath(); ctx.ellipse(rnd()*w,44+rnd()*(h-88),14+rnd()*68,10+rnd()*38,rnd()*Math.PI,0,Math.PI*2); ctx.fill(); }
-          for (let i=0;i<220;i++) { ctx.fillStyle='rgba(255,255,255,0.28)'; ctx.beginPath(); ctx.ellipse(rnd()*w,rnd()*h,18+rnd()*72,4+rnd()*14,0,0,Math.PI*2); ctx.fill(); }
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#eef6ff'); g.addColorStop(0.08,'#1d68c7'); g.addColorStop(0.5,'#1554ab'); g.addColorStop(0.92,'#1d68c7'); g.addColorStop(1,'#eef6ff'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<140;i++) { ctx.fillStyle=rnd()>0.25?'rgba(66,166,96,0.9)':'rgba(198,172,118,0.78)'; ctx.beginPath(); ctx.ellipse(rnd()*w,44+rnd()*(h-88),14+rnd()*68,10+rnd()*38,rnd()*Math.PI,0,Math.PI*2); ctx.fill(); }
+          for (let i=0;i<220;i++) { ctx.fillStyle='rgba(255,255,255,0.34)'; ctx.beginPath(); ctx.ellipse(rnd()*w,rnd()*h,18+rnd()*72,4+rnd()*14,0,0,Math.PI*2); ctx.fill(); }
         } else if (type === 'mars') {
-          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#eadad0'); g.addColorStop(0.07,'#a84b30'); g.addColorStop(0.5,'#c96542'); g.addColorStop(0.93,'#964028'); g.addColorStop(1,'#eadad0'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-          for (let i=0;i<420;i++) { ctx.fillStyle=rnd()>0.45?'rgba(112,38,20,0.26)':'rgba(236,152,108,0.18)'; ctx.beginPath(); ctx.ellipse(rnd()*w,rnd()*h,8+rnd()*48,5+rnd()*24,rnd()*3,0,Math.PI*2); ctx.fill(); }
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#f4e8e0'); g.addColorStop(0.07,'#c45d3d'); g.addColorStop(0.5,'#e07852'); g.addColorStop(0.93,'#b35032'); g.addColorStop(1,'#f4e8e0'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<420;i++) { ctx.fillStyle=rnd()>0.45?'rgba(130,48,26,0.24)':'rgba(250,174,132,0.22)'; ctx.beginPath(); ctx.ellipse(rnd()*w,rnd()*h,8+rnd()*48,5+rnd()*24,rnd()*3,0,Math.PI*2); ctx.fill(); }
         } else if (type === 'jupiter') {
-          const bands=['#c8a482','#e8d6bc','#9c6e4d','#dcc09e','#b87e58','#efe0c8','#895e42','#d2b492']; let y=0;
-          while(y<h){ const bh=10+rnd()*30; ctx.fillStyle=bands[Math.floor(rnd()*bands.length)]; ctx.fillRect(0,y,w,bh); ctx.fillStyle='rgba(255,248,236,0.10)'; ctx.fillRect(0,y,w,3); y+=bh; }
-          const rg=ctx.createRadialGradient(w*0.62,h*0.62,4,w*0.62,h*0.62,46); rg.addColorStop(0,'#a3422b'); rg.addColorStop(0.65,'#cb6e4b'); rg.addColorStop(1,'rgba(200,130,90,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.ellipse(w*0.62,h*0.62,56,28,0,0,Math.PI*2); ctx.fill();
+          const bands=['#dcb996','#f4e4cc','#b4825e','#ebd0b0','#cc926a','#f7ebd6','#9e7052','#e2c4a2']; let y=0;
+          while(y<h){ const bh=10+rnd()*30; ctx.fillStyle=bands[Math.floor(rnd()*bands.length)]; ctx.fillRect(0,y,w,bh); ctx.fillStyle='rgba(255,248,236,0.14)'; ctx.fillRect(0,y,w,3); y+=bh; }
+          const rg=ctx.createRadialGradient(w*0.62,h*0.62,4,w*0.62,h*0.62,46); rg.addColorStop(0,'#bf5136'); rg.addColorStop(0.65,'#dc7c58'); rg.addColorStop(1,'rgba(200,130,90,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.ellipse(w*0.62,h*0.62,56,28,0,0,Math.PI*2); ctx.fill();
         } else if (type === 'saturn') {
-          const bands=['#dac296','#efe0c0','#bfa374','#e5d2a4','#ccb082','#f3e6ca']; let y=0;
+          const bands=['#ebd3a6','#f7ebd0','#cfb384','#f0deb4','#dcc192','#faf0d8']; let y=0;
           while(y<h){ const bh=9+rnd()*26; ctx.fillStyle=bands[Math.floor(rnd()*bands.length)]; ctx.fillRect(0,y,w,bh); y+=bh; }
         } else if (type === 'uranus') {
-          const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#a6f3f8'); g.addColorStop(0.5,'#68d5df'); g.addColorStop(1,'#92e8ef'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-          for (let i=0;i<75;i++) { ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.fillRect(0,rnd()*h,w,3+rnd()*10); }
+          const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#b8f8fc'); g.addColorStop(0.5,'#7ce3ed'); g.addColorStop(1,'#a4f2f8'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<75;i++) { ctx.fillStyle='rgba(255,255,255,0.11)'; ctx.fillRect(0,rnd()*h,w,3+rnd()*10); }
         } else if (type === 'neptune') {
-          const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#3a68e8'); g.addColorStop(0.5,'#2249ba'); g.addColorStop(1,'#315ad6'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-          for (let i=0;i<120;i++) { ctx.fillStyle=rnd()>0.5?'rgba(135,180,255,0.16)':'rgba(16,36,105,0.24)'; ctx.fillRect(0,rnd()*h,w,4+rnd()*18); }
+          const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#4f7eff'); g.addColorStop(0.5,'#315fd9'); g.addColorStop(1,'#4673f2'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<120;i++) { ctx.fillStyle=rnd()>0.5?'rgba(165,205,255,0.2)':'rgba(24,52,135,0.22)'; ctx.fillRect(0,rnd()*h,w,4+rnd()*18); }
         }
       });
     }
-    function createSaturnRingTexture() { return createCanvasTex(512,32,(ctx,w,h)=>{ const g=ctx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(200,178,136,0)'); g.addColorStop(0.12,'rgba(195,172,130,0.48)'); g.addColorStop(0.28,'rgba(238,220,182,0.92)'); g.addColorStop(0.45,'rgba(182,160,122,0.74)'); g.addColorStop(0.52,'rgba(12,10,8,0.14)'); g.addColorStop(0.58,'rgba(228,208,168,0.82)'); g.addColorStop(0.84,'rgba(190,168,128,0.52)'); g.addColorStop(1,'rgba(180,158,120,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }); }
+    function createSaturnRingTexture() { return createCanvasTex(512,32,(ctx,w,h)=>{ const g=ctx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(200,178,136,0)'); g.addColorStop(0.12,'rgba(215,192,148,0.56)'); g.addColorStop(0.28,'rgba(248,232,196,0.95)'); g.addColorStop(0.45,'rgba(202,180,140,0.78)'); g.addColorStop(0.52,'rgba(12,10,8,0.14)'); g.addColorStop(0.58,'rgba(238,218,178,0.86)'); g.addColorStop(0.84,'rgba(210,188,146,0.58)'); g.addColorStop(1,'rgba(180,158,120,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }); }
 
     const starCount = 5200, starPositions = new Float32Array(starCount * 3), starColors = new Float32Array(starCount * 3);
     const starPalette = [new THREE.Color(0xffffff), new THREE.Color(0xdbe8ff), new THREE.Color(0xfff1d6), new THREE.Color(0xffd9b0), new THREE.Color(0xb8d4ff)];
@@ -184,7 +194,7 @@
     const beltCount = 900, beltPositions = new Float32Array(beltCount * 3);
     for (let i=0;i<beltCount;i++) { const a=Math.random()*Math.PI*2, d=23.1+(Math.random()-0.5)*2.2; beltPositions[i*3]=Math.cos(a)*d; beltPositions[i*3+1]=(Math.random()-0.5)*0.9; beltPositions[i*3+2]=Math.sin(a)*d; }
     const beltGeo = new THREE.BufferGeometry(); beltGeo.setAttribute('position',new THREE.BufferAttribute(beltPositions,3));
-    const asteroidBelt = new THREE.Points(beltGeo, new THREE.PointsMaterial({ color:0xa89f94, size:0.24, transparent:true, opacity:0.58, depthWrite:false }));
+    const asteroidBelt = new THREE.Points(beltGeo, new THREE.PointsMaterial({ color:0xb5aba0, size:0.25, transparent:true, opacity:0.62, depthWrite:false }));
     scene.add(asteroidBelt);
 
     const sunGroup = new THREE.Group(); scene.add(sunGroup);
@@ -208,14 +218,14 @@
     const atmosphereFragmentShader = `uniform vec3 uColor; uniform float uIntensity; varying vec3 vNormalWorld; varying vec3 vViewDir; void main(){ float f=pow(1.0-clamp(dot(vNormalWorld,vViewDir),0.0,1.0),3.2); gl_FragColor=vec4(uColor,f*uIntensity); }`;
 
     const planetSpecs = [
-      { id:'mercury', name:'Mercury', chapter:'Our Beginning', radius:0.78, dist:9.4, speed:0.26, tilt:0.03, angle:0.85 },
-      { id:'venus', name:'Venus', chapter:'Your Beauty', radius:1.2, dist:13.0, speed:0.2, tilt:0.06, angle:2.25, atmo:0xf2c98c, atmoInt:0.42 },
-      { id:'earth', name:'Earth', chapter:'Our Memories', radius:1.3, dist:17.0, speed:0.15, tilt:0.41, angle:4.15, atmo:0x5ab8ff, atmoInt:0.68 },
-      { id:'mars', name:'Mars', chapter:'My Promise', radius:0.98, dist:20.8, speed:0.12, tilt:0.44, angle:5.55, atmo:0xe67c55, atmoInt:0.34 },
-      { id:'jupiter', name:'Jupiter', chapter:'Things I Love About You', radius:2.65, dist:27.6, speed:0.08, tilt:0.05, angle:1.42, atmo:0xe6be96, atmoInt:0.28 },
-      { id:'saturn', name:'Saturn', chapter:'Our Future', radius:2.2, dist:35.4, speed:0.06, tilt:0.46, angle:3.42, rings:true },
-      { id:'uranus', name:'Uranus', chapter:'Infinity Love', radius:1.58, dist:42.4, speed:0.045, tilt:1.2, angle:0.32, atmo:0x7ef0f5, atmoInt:0.55 },
-      { id:'neptune', name:'Neptune', chapter:'Secret Surprise', radius:1.52, dist:48.8, speed:0.036, tilt:0.48, angle:4.88, atmo:0x588aff, atmoInt:0.62 }
+      { id:'mercury', name:'Mercury', chapter:'Our Beginning', radius:0.86, dist:9.8, speed:0.26, tilt:0.03, angle:0.85 },
+      { id:'venus', name:'Venus', chapter:'Your Beauty', radius:1.28, dist:13.8, speed:0.2, tilt:0.06, angle:2.25, atmo:0xf2c98c, atmoInt:0.48 },
+      { id:'earth', name:'Earth', chapter:'Our Memories', radius:1.38, dist:18.2, speed:0.15, tilt:0.41, angle:4.15, atmo:0x5ab8ff, atmoInt:0.72 },
+      { id:'mars', name:'Mars', chapter:'My Promise', radius:1.06, dist:22.2, speed:0.12, tilt:0.44, angle:5.55, atmo:0xe67c55, atmoInt:0.4 },
+      { id:'jupiter', name:'Jupiter', chapter:'Things I Love About You', radius:2.72, dist:29.2, speed:0.08, tilt:0.05, angle:1.42, atmo:0xe6be96, atmoInt:0.32 },
+      { id:'saturn', name:'Saturn', chapter:'Our Future', radius:2.25, dist:37.2, speed:0.06, tilt:0.46, angle:3.42, rings:true },
+      { id:'uranus', name:'Uranus', chapter:'Infinity Love', radius:1.64, dist:44.4, speed:0.045, tilt:1.2, angle:0.32, atmo:0x7ef0f5, atmoInt:0.58 },
+      { id:'neptune', name:'Neptune', chapter:'Secret Surprise', radius:1.58, dist:51.0, speed:0.036, tilt:0.48, angle:4.88, atmo:0x588aff, atmoInt:0.66 }
     ];
 
     const interactables = [sunHit], labelEntries = [], planets = [];
@@ -224,22 +234,22 @@
     const saturnRingTex = createSaturnRingTexture();
 
     planetSpecs.forEach(spec => {
-      const orbitMesh = new THREE.Mesh(new THREE.RingGeometry(spec.dist-0.05,spec.dist+0.05,160), new THREE.MeshBasicMaterial({ color:0xdbe6ff, side:THREE.DoubleSide, transparent:true, opacity:0.16, depthWrite:false }));
+      const orbitMesh = new THREE.Mesh(new THREE.RingGeometry(spec.dist-0.05,spec.dist+0.05,160), new THREE.MeshBasicMaterial({ color:0xdbe6ff, side:THREE.DoubleSide, transparent:true, opacity:0.18, depthWrite:false }));
       orbitMesh.rotation.x = Math.PI/2; scene.add(orbitMesh);
       const pivot = new THREE.Group(); scene.add(pivot);
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(spec.radius,64,64), new THREE.MeshStandardMaterial({ map:makePlanetTexture(spec.id), roughness:spec.id==='earth'?0.52:0.78, metalness:0.06 }));
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(spec.radius,64,64), new THREE.MeshStandardMaterial({ map:makePlanetTexture(spec.id), roughness:spec.id==='earth'?0.48:0.72, metalness:0.06 }));
       mesh.rotation.z = spec.tilt; pivot.add(mesh);
       if (spec.atmo) pivot.add(new THREE.Mesh(new THREE.SphereGeometry(spec.radius*1.09,48,48), new THREE.ShaderMaterial({ vertexShader:atmosphereVertexShader, fragmentShader:atmosphereFragmentShader, uniforms:{ uColor:{value:new THREE.Color(spec.atmo)}, uIntensity:{value:spec.atmoInt||0.45} }, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false })));
       if (spec.rings) {
         const ringGeo = new THREE.RingGeometry(spec.radius*1.38,spec.radius*2.58,112), pos=ringGeo.attributes.position, uv=ringGeo.attributes.uv;
         for (let i=0;i<pos.count;i++) { const d=Math.hypot(pos.getX(i),pos.getY(i)); uv.setXY(i,(d-spec.radius*1.38)/(spec.radius*(2.58-1.38)),0.5); }
-        const ringMesh = new THREE.Mesh(ringGeo, new THREE.MeshStandardMaterial({ map:saturnRingTex, transparent:true, opacity:0.94, side:THREE.DoubleSide, roughness:0.68, metalness:0.05 }));
+        const ringMesh = new THREE.Mesh(ringGeo, new THREE.MeshStandardMaterial({ map:saturnRingTex, transparent:true, opacity:0.95, side:THREE.DoubleSide, roughness:0.65, metalness:0.05 }));
         ringMesh.rotation.x = Math.PI/2; ringMesh.rotation.y = 0.28; pivot.add(ringMesh);
       }
       const hitMesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(spec.radius*1.85,2.5),12,12), new THREE.MeshBasicMaterial({ visible:false }));
       hitMesh.userData = { id:spec.id }; pivot.add(hitMesh); interactables.push(hitMesh);
       pivot.position.set(Math.cos(spec.angle)*spec.dist,0,Math.sin(spec.angle)*spec.dist);
-      labelEntries.push({ el:createLabel(spec.id,spec.name,spec.chapter), obj:pivot, offsetY:spec.radius+1.2 });
+      labelEntries.push({ el:createLabel(spec.id,spec.name,spec.chapter), obj:pivot, offsetY:spec.radius+1.35 });
       planets.push({ spec, pivot, mesh, angle:spec.angle });
     });
 
@@ -270,6 +280,7 @@
         const btn=document.getElementById('reveal-secret-btn'), box=document.getElementById('secret-content');
         btn.addEventListener('click',()=>{box.classList.add('revealed');btn.style.display='none';});
       } else { bodyEl.textContent=ch.body; }
+      card.scrollTop = 0;
       overlay.classList.add('open'); hudTop.style.opacity='0.2'; hudBottom.style.opacity='0'; controls.enabled=false;
     }
 
@@ -292,7 +303,8 @@
       const hits=raycaster.intersectObjects(interactables,false);
       if(hits.length>0&&hits[0].object.userData.id)openChapter(hits[0].object.userData.id);
     });
-const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
+
+  const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
@@ -305,12 +317,24 @@ const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
       if (targetCamPos) { camera.position.lerp(targetCamPos, 0.1); if (camera.position.distanceTo(targetCamPos) < 0.15) targetCamPos = null; }
       controls.update(); renderer.render(scene, camera);
       const w = window.innerWidth, h = window.innerHeight;
+      const projected = [];
       for (let i = 0; i < labelEntries.length; i++) {
         const item = labelEntries[i]; item.obj.getWorldPosition(tempVec); tempVec.y += item.offsetY; tempVec.project(camera);
         if (tempVec.z > 1 || isOverlayOpen) { item.el.style.opacity = '0'; continue; }
         const x = (tempVec.x * 0.5 + 0.5) * w, y = (-tempVec.y * 0.5 + 0.5) * h;
-        item.el.style.opacity = (x > -40 && x < w + 40 && y > -20 && y < h + 20) ? '1' : '0';
-        item.el.style.transform = `translate(-50%,-100%) translate(${x}px,${y}px)`;
+        const inView = (x > -40 && x < w + 40 && y > -20 && y < h + 20);
+        projected.push({ item, x, y, inView });
+      }
+      for (let i = 0; i < projected.length; i++) {
+        const cur = projected[i];
+        if (!cur.inView) { cur.item.el.style.opacity = '0'; continue; }
+        let crowded = false;
+        for (let j = 0; j < i; j++) {
+          const prev = projected[j];
+          if (prev.inView && Math.hypot(cur.x - prev.x, cur.y - prev.y) < 52) { crowded = true; break; }
+        }
+        cur.item.el.style.opacity = crowded ? '0.32' : '1';
+        cur.item.el.style.transform = `translate(-50%,-100%) translate(${cur.x}px,${cur.y}px)`;
       }
     }
     window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
