@@ -1,763 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>The Universe of Us</title>
-
-<style>
-*{
-box-sizing:border-box;
--webkit-user-select:none;
-user-select:none;
--webkit-tap-highlight-color:transparent
-}
-html,body{
-margin:0;width:100%;height:100%;
-overflow:hidden;background:#03040b;
-color:white;font-family:Georgia,serif
-}
-#space{
-display:block;width:100%;height:100%;
-touch-action:none;cursor:grab
-}
-header{
-position:fixed;top:0;left:0;right:0;
-text-align:center;pointer-events:none;
-padding:22px 12px 35px;
-background:linear-gradient(#03040be8,transparent);
-z-index:2
-}
-small{
-font:10px Arial,sans-serif;
-letter-spacing:4px;color:#eac6d7
-}
-header h1{
-font-size:clamp(26px,6vw,48px);
-margin:8px 0;font-weight:normal;
-text-shadow:0 0 24px #c77b9b
-}
-footer{
-position:fixed;bottom:0;left:0;right:0;
-padding:15px 12px 20px;text-align:center;
-background:linear-gradient(transparent,#03040bf2);
-pointer-events:none;z-index:2
-}
-.hint{
-font:11px Arial,sans-serif;
-letter-spacing:1.5px;color:#e0d8ed
-}
-.controls{
-display:flex;gap:8px;justify-content:center;
-margin-top:10px;pointer-events:auto
-}
-button{
-color:white;background:#171528dd;
-border:1px solid #ffffff38;border-radius:22px;
-padding:10px 17px;font:14px Arial,sans-serif;
-cursor:pointer
-}
-#overlay{
-position:fixed;inset:0;background:#000b;
-display:flex;align-items:center;justify-content:center;
-padding:18px;opacity:0;visibility:hidden;
-pointer-events:none;z-index:10;
-transition:opacity .45s,visibility .45s
-}
-#overlay.open{
-opacity:1;visibility:visible;pointer-events:auto
-}
-.panel{
-width:min(500px,100%);max-height:82vh;
-overflow-y:auto;padding:30px 25px 28px;
-border:1px solid #b884a477;border-radius:22px;
-background:linear-gradient(145deg,#24142b,#090b19);
-box-shadow:0 0 65px #f1649c33;
-transform:translateY(35px) scale(.94);opacity:0;
-transition:transform .55s,opacity .45s;
--webkit-overflow-scrolling:touch
-}
-#overlay.open .panel{
-transform:translateY(0) scale(1);opacity:1
-}
-.panel h2{
-font-size:clamp(30px,7vw,40px);
-font-weight:normal;color:#ffd6e6;
-margin:14px 0 22px
-}
-.panel p{
-font-size:18px;line-height:1.75;
-color:#eee3ed;white-space:pre-line;
-margin:0 0 21px
-}
-.panel button{margin-top:15px}
-.chapterLabel{
-font:10px Arial,sans-serif;
-letter-spacing:4px;color:#eac6d7
-}
-.closing{
-text-align:center;color:#eab3cc;
-font-size:24px;margin:28px 0 0
-}
-#counter{
-margin:25px 0;padding:20px 10px;
-border:1px solid #d69bbd66;border-radius:17px;
-background:linear-gradient(145deg,#ffffff0d,#b24d7d20)
-}
-.counterTitle{
-text-align:center;font:10px Arial,sans-serif;
-letter-spacing:3px;color:#eac6d7;margin-bottom:18px
-}
-.counterGrid{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:6px
-}
-.counterCell{
-background:#ffffff0b;border-radius:10px;
-text-align:center;padding:12px 2px
-}
-.counterNumber{
-font:clamp(23px,6vw,34px) Arial,sans-serif;
-color:#fff1f6;font-variant-numeric:tabular-nums
-}
-.counterUnit{
-font:9px Arial,sans-serif;letter-spacing:1px;
-color:#d6a9bd;margin-top:8px
-}
-.counterDate{
-text-align:center;font:11px Arial,sans-serif;
-color:#c6a9ba;margin-top:16px
-}
-@media(max-width:400px){
-.panel{padding:25px 19px}
-.panel p{font-size:17px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Our Universe — For Shariyaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #020307; --text: #f6f2eb; --accent: #f3c478; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #canvas-container { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at center, transparent 44%, rgba(0, 0, 0, 0.62) 100%); }
+    .hud-top { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 5; text-align: center; pointer-events: none; padding: 0 20px; transition: opacity 0.5s ease; }
+    .hud-eyebrow { font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: rgba(246, 242, 235, 0.6); margin-bottom: 5px; }
+    .hud-title { font-family: 'Cinzel', serif; font-size: clamp(20px, 5vw, 32px); font-weight: 500; letter-spacing: 0.14em; color: #fffaf0; text-shadow: 0 0 28px rgba(255, 198, 122, 0.42); }
+    .hud-bottom { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity 0.45s ease; }
+    .hud-hint { pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(8, 10, 18, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(246, 242, 235, 0.76); white-space: nowrap; }
+    .hud-dot { width: 5px; height: 5px; border-radius: 50%; background: #ffcf86; box-shadow: 0 0 10px #ffcf86; }
+    .dock { display: flex; align-items: center; gap: 8px; }
+    .dock-btn { height: 36px; min-width: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(10, 13, 24, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff8eb; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; }
+    .dock-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.16); }
+    #labels-layer { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+    .planet-label { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: transform, opacity; transition: opacity 0.25s ease; }
+    .planet-label-name { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 250, 240, 0.92); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98); white-space: nowrap; }
+    .planet-label-chapter { font-size: 9px; letter-spacing: 0.08em; color: rgba(255, 226, 178, 0.72); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98); margin-top: 2px; white-space: nowrap; }
+    .chapter-overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom)); background: rgba(2, 3, 8, 0.65); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
+    .chapter-overlay.open { opacity: 1; pointer-events: auto; }
+    .chapter-card { position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 26px; padding: 34px 26px 30px; background: radial-gradient(circle at 50% -10%, var(--card-glow, rgba(255, 188, 105, 0.22)), transparent 58%), linear-gradient(165deg, rgba(16, 18, 30, 0.93), rgba(7, 8, 15, 0.97)); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: translateY(28px) scale(0.95); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); user-select: text; -webkit-user-select: text; }
+    .chapter-overlay.open .chapter-card { transform: translateY(0) scale(1); }
+    .close-btn { position: sticky; top: 0; float: right; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(12, 14, 24, 0.8); color: #fff; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .chapter-planet-tag { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--card-accent, #f3c478); margin-bottom: 10px; display: inline-block; }
+    .chapter-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 6vw, 34px); font-weight: 500; letter-spacing: 0.06em; line-height: 1.2; color: #fffaf2; margin-bottom: 18px; clear: both; }
+    .chapter-divider { width: 56px; height: 1px; background: linear-gradient(90deg, var(--card-accent, #f3c478), transparent); margin-bottom: 22px; }
+    .chapter-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 4.6vw, 22px); line-height: 1.72; color: rgba(248, 243, 234, 0.93); white-space: pre-line; }
+    .counter-box { margin: 18px 0 24px; padding: 20px 14px; border-radius: 18px; background: linear-gradient(145deg, rgba(114, 224, 232, 0.09), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(130, 230, 238, 0.24); text-align: center; }
+    .counter-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(162, 238, 245, 0.85); margin-bottom: 14px; }
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .counter-unit { padding: 10px 4px; border-radius: 12px; background: rgba(5, 8, 16, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .counter-num { font-family: 'Cinzel', serif; font-size: clamp(20px, 5vw, 28px); font-weight: 600; color: #e9fdff; text-shadow: 0 0 18px rgba(120, 230, 240, 0.45); font-variant-numeric: tabular-nums; }
+    .counter-word { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(246, 242, 235, 0.58); margin-top: 4px; }
+    .counter-since { margin-top: 12px; font-size: 11px; letter-spacing: 0.1em; color: rgba(246, 242, 235, 0.62); }
+    .secret-wrap { text-align: center; padding: 8px 0 6px; }
+    .secret-btn { margin-top: 12px; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(130, 175, 255, 0.45); background: linear-gradient(135deg, rgba(64, 118, 255, 0.28), rgba(110, 72, 255, 0.25)); color: #f4f7ff; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+    .secret-content { margin-top: 22px; text-align: left; padding: 20px; border-radius: 16px; background: rgba(88, 128, 255, 0.08); border: 1px solid rgba(138, 175, 255, 0.24); display: none; animation: fadeUp 0.6s ease forwards; }
+    .secret-content.revealed { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    #loader { position: fixed; inset: 0; z-index: 50; background: #020307; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.9s ease, visibility 0.9s ease; }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-ring { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid rgba(255, 200, 120, 0.16); border-top-color: #ffcc80; animation: spin 1.1s linear infinite; margin-bottom: 18px; }
+    .loader-text { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(255, 240, 210, 0.8); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
-
 <body>
-<canvas id="space"></canvas>
-
-<header>
-<small>OUR CELESTIAL STORY</small>
-<h1>The Universe of Us</h1>
-</header>
-
-<footer>
-<div class="hint">DRAG TO EXPLORE · PINCH TO ZOOM · TAP A PLANET</div>
-<div class="controls">
-<button id="minus">−</button>
-<button id="home">Our Sun</button>
-<button id="plus">+</button>
-</div>
-</footer>
-
-<div id="overlay">
-<section class="panel">
-<div class="chapterLabel">A CHAPTER OF OUR STORY</div>
-<h2 id="chapterTitle"></h2>
-<div id="storyBody"></div>
-<div class="closing">♡</div>
-<button id="close">Back to our universe</button>
-</section>
-</div>
-
-<script>
-const canvas=document.getElementById('space');
-const c=canvas.getContext('2d');
-const W=2600,H=1800;
-const center={x:1300,y:900};
-
-const planets=[
-{
-name:'Our Beginning',type:'rock',
-a:.22,rx:190,ry:110,r:25,
-paragraphs:[
-"My life came to light the day we began to love each other. I never wanted to talk to anyone except you. You are my sweetest baby girl.",
-"I started looking forward to talking to you. Even the simplest conversations became something I would remember. I could be having the most ordinary day, but one message from you could make everything feel different.",
-"I love how our story began and how you slowly became such an important part of my life. I never wanted our story to be just a temporary beautiful memory. I wanted it to become something that would stay with us for a lifetime.",
-"I hope our beginning never sees its end. I hope we continue to grow together, understand each other better, laugh together, and choose each other through every chapter of life."
-]
-},
-{
-name:'Your Beauty',type:'venus',
-a:2.3,rx:300,ry:160,r:36,
-paragraphs:[
-"Her hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous. The way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.",
-"She doesn't seem like she stepped out of poetry; she herself is poetry.",
-"From afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility. Her hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. Her beauty would amaze all the other creations of God.",
-"No doubt, she is the finest work of God.",
-"I love you so muchh."
-]
-},
-{
-name:'Our Memories',type:'earth',
-a:4.2,rx:430,ry:220,r:36,
-paragraphs:[
-"I laughed so much when I shared about 'mahasins motions'. We laughed together, enjoyed together, and turned a little moment into something that still makes me smile whenever I remember it.",
-"My best memory of ours, and one of the brightest memories of my life, is 2nd January 2026. That day made my life the brightest. It became a date that I will always carry in my heart.",
-"I want us to make so many more memories. The silly conversations, the laughter, the little arguments that end in smiles, the special days, and even the ordinary days that become special just because we are together.",
-"I hope that one day we sit beside each other and remember all these moments. And I hope we have thousands more stories to tell."
-]
-},
-{
-name:'My Promise',type:'mars',
-a:1.1,rx:550,ry:280,r:40,
-paragraphs:[
-"Shariyaa, my promise is simple. I will love you forever. I don't want to love you only when life is easy or when everything is perfect. I want to love you through every season of life, through every challenge, and through every change.",
-"I promise to keep choosing you, to respect you, to care for you, and to do my best to make you happy. I want to be someone you can depend on, someone who listens to you, and someone who stands beside you when you need him.",
-"I want to marry you. I want to build our home with you, create our own little world, travel with you, laugh with you, and grow old with you. I want to experience the beautiful ordinary things of married life, not just the extraordinary moments.",
-"And when we reach the end of our journey, after a lifetime spent loving each other, I hope I am still beside you, holding your hand. I want to spend my entire life with you and love you until my very last breath.",
-"This is my promise. I love you forever, my baby."
-]
-},
-{
-name:'Things I Love About You',type:'jupiter',
-a:3.4,rx:680,ry:350,r:58,
-paragraphs:[
-"I hate a lot of things, but I don't particularly like anything the way I like you. You are the woman I love.",
-"I love your hair. I love your voice. I love your sneezes. I love your cough. I love your breath. I love every inch of you. I love when you command me. I love when you get angry. I love when you get sad and I have to make you happy.",
-"I love your little habits, your expressions, your laughter, and all those tiny things that make you who you are. I love talking to you, listening to you, and being part of your day. I love the way you can make me smile without even trying.",
-"I don't need a special reason to love you. I don't need a perfect day or a special occasion. I love you in the ordinary moments, in the happiest moments, and even in the difficult ones.",
-"I love YOU."
-]
-},
-{
-name:'Our Future',type:'saturn',
-a:5.3,rx:820,ry:420,r:54,
-paragraphs:[
-"I imagined our whole future and marriage together, how we will build our home and our marriage, and how we will tour around the world and go to your favourite place, Istanbul.",
-"I imagine us building a beautiful home together. Choosing things for it, decorating it, laughing over the smallest decisions, and making it a place where both of us feel safe and happy. I imagine coming home to you and telling you everything about my day.",
-"I want us to travel around the world. I want to see your happiness when we visit your favourite place, Istanbul, explore new places, try new things, and collect memories from every journey we take together.",
-"I hope we have the happiest marriage and grow old together. I know life will not always be perfect, but I hope we always face it together, with patience, love, and understanding.",
-"I don't just dream about a wedding. I dream about the lifetime that comes after it."
-]
-},
-{
-name:'Infinity Love',type:'uranus',
-a:.6,rx:960,ry:490,r:43,
-paragraphs:[
-"Some things should never have an ending, and my love for you is one of them.",
-"Every second that passes is another second added to our story. This counter is a little reminder of the time since one of the brightest days of my life. And it is only counting the beginning. There are so many more days, years, memories, and moments I hope we get to share.",
-"If I had an infinity of lives, I would still want to find you in every one of them. I don't just want a beautiful beginning with you. I want the whole journey, every ordinary day, every adventure, and every tomorrow.",
-"You are my favourite part of this universe, Shariyaa."
-]
-},
-{
-name:'Secret Surprise',type:'neptune',
-a:2.8,rx:1100,ry:570,r:45,
-paragraphs:[]
-}
-];
-
-const sunStory=[
-"I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life. Then I confessed to you, and my whole world became bright. You became my universe and my life. You gave me the happiest moments of my life and made my life better.",
-"Before you, my days felt ordinary. But after you came into my life, even the smallest things started feeling special. A simple conversation, a little laugh, a message from you, or just knowing that you were there could make my entire day better.",
-"I love you so much, Shariyaa, and I hope you are with me forever. I want to keep making you happy, keep collecting memories with you, and keep discovering new reasons to fall in love with you.",
-"Happiest anniversary, babyyyyy. I hope this is only the beginning of a lifetime of beautiful moments together. I want to look back at this day years from now, with you beside me, and smile because we never gave up on our story."
-];
-
-let seed=891;
-function rand(){
-seed=(seed*16807)%2147483647;
-return(seed-1)/2147483646;
-}
-
-const stars=Array.from({length:1800},()=>({
-x:rand()*W,y:rand()*H,r:rand()*1.8+.3,
-b:rand()*.65+.2,phase:rand()*6
-}));
-
-const dust=Array.from({length:2400},()=>{
-let a=rand()*Math.PI*2,r=390+rand()*100;
-return{
-x:center.x+Math.cos(a)*r,
-y:center.y+Math.sin(a)*r*.51,
-s:rand()*1.7+.3
-};
-});
-
-const palettes={
-rock:['#b8a697','#77695f','#3d3434'],
-venus:['#f8d7a1','#c78d53','#775333'],
-earth:['#5bb8ed','#2162a3','#132c57'],
-mars:['#e7a27a','#ad5738','#633225'],
-jupiter:['#e4c9a7','#ae795d','#68473c'],
-saturn:['#f5dfb6','#c2a071','#806445'],
-uranus:['#a3e4e4','#62a8bc','#365b78'],
-neptune:['#83a8fa','#3e66c5','#253879']
-};
-
-const textures={};
-function makeTexture(type){
-const tile=document.createElement('canvas');
-tile.width=tile.height=256;
-const g=tile.getContext('2d');
-const p=palettes[type];
-
-g.fillStyle=p[1];
-g.fillRect(0,0,256,256);
-
-for(let i=0;i<8500;i++){
-let x=rand()*256,y=rand()*256,s=rand()*5+.5;
-g.globalAlpha=rand()*.35;
-g.fillStyle=p[Math.floor(rand()*3)];
-g.beginPath();
-g.ellipse(x,y,s*(type==='jupiter'||type==='saturn'?5:1.6),s,0,0,Math.PI*2);
-g.fill();
-}
-
-if(type==='jupiter'||type==='saturn'){
-for(let i=0;i<24;i++){
-g.globalAlpha=.22;
-g.fillStyle=p[i%3];
-g.fillRect(0,i*11,256,3+rand()*7);
-}
-}
-
-if(type==='earth'){
-for(let i=0;i<95;i++){
-g.globalAlpha=.7;
-g.fillStyle=i%3?'#65926c':'#d9e3d8';
-g.beginPath();
-g.ellipse(rand()*256,rand()*256,rand()*17+3,rand()*8+2,rand()*3,0,Math.PI*2);
-g.fill();
-}
-}
-g.globalAlpha=1;
-return tile;
-}
-Object.keys(palettes).forEach(t=>textures[t]=makeTexture(t));
-
-let width,height,dpr,scale=1,base=1;
-let cam={x:center.x,y:center.y};
-let hits=[];
-let modal=false;
-
-function resize(){
-width=innerWidth;
-height=innerHeight;
-dpr=Math.min(devicePixelRatio||1,2);
-canvas.width=width*dpr;
-canvas.height=height*dpr;
-base=Math.max(width/1250,height/1100);
-scale=base;
-}
-addEventListener('resize',resize);
-resize();
-
-function glow(x,y,r,colors){
-let g=c.createRadialGradient(x,y,0,x,y,r);
-colors.forEach(([n,v])=>g.addColorStop(n,v));
-c.fillStyle=g;
-c.fillRect(x-r,y-r,r*2,r*2);
-}
-
-function circle(x,y,r){
-c.beginPath();
-c.arc(x,y,r,0,Math.PI*2);
-}
-
-function heart(x,y,s){
-c.beginPath();
-c.moveTo(x,y+s*.45);
-c.bezierCurveTo(x-s*1.1,y-s*.25,x-s*.48,y-s*.85,x,y-s*.35);
-c.bezierCurveTo(x+s*.48,y-s*.85,x+s*1.1,y-s*.25,x,y+s*.45);
-c.closePath();
-}
-
-function sun(t){
-let {x,y}=center;
-glow(x,y,200,[
-[0,'#ffb0be'],[.23,'#ff678b'],
-[.48,'#ff386d55'],[1,'#ff326500']
-]);
-
-for(let i=0;i<65;i++){
-let a=i*2.399+t*.00015;
-let r=83+Math.sin(i*4+t*.001)*7;
-c.strokeStyle='rgba(255,112,103,.22)';
-c.lineWidth=2;
-c.beginPath();
-c.arc(x,y,r,a,a+.16);
-c.stroke();
-}
-
-let g=c.createRadialGradient(x-18,y-20,2,x,y,82);
-g.addColorStop(0,'#fff6d7');
-g.addColorStop(.45,'#ffb3a6');
-g.addColorStop(.8,'#ff617c');
-g.addColorStop(1,'#a91742');
-c.fillStyle=g;
-circle(x,y,80);
-c.fill();
-
-c.save();
-circle(x,y,78);
-c.clip();
-for(let i=0;i<110;i++){
-let a=i*2.4,r=(i*17)%79;
-c.fillStyle='rgba(255,235,180,.12)';
-circle(x+Math.cos(a)*r,y+Math.sin(a)*r,2+i%5);
-c.fill();
-}
-c.restore();
-
-c.shadowColor='#ff164e';
-c.shadowBlur=20;
-c.fillStyle='#fff0e9';
-heart(x,y,55);
-c.fill();
-c.shadowBlur=0;
-}
-
-function planet(p,x,y){
-let r=p.r;
-if(p.type==='saturn'){
-c.save();
-c.translate(x,y);
-c.rotate(-.28);
-c.strokeStyle='#c9b28b99';
-for(let i=0;i<5;i++){
-c.lineWidth=2;
-c.beginPath();
-c.ellipse(0,0,r*(1.35+i*.12),r*(.35+i*.045),0,0,Math.PI*2);
-c.stroke();
-}
-c.restore();
-}
-
-c.save();
-circle(x,y,r);
-c.clip();
-c.drawImage(textures[p.type],x-r,y-r,2*r,2*r);
-
-let g=c.createRadialGradient(x-r*.45,y-r*.5,r*.05,x+r*.22,y+r*.25,r*1.35);
-g.addColorStop(0,'#fff9df66');
-g.addColorStop(.45,'#ffffff00');
-g.addColorStop(.72,'#09091455');
-g.addColorStop(1,'#01020bea');
-c.fillStyle=g;
-c.fillRect(x-r,y-r,r*2,r*2);
-c.restore();
-
-c.strokeStyle='#d8d9ff33';
-c.lineWidth=1;
-circle(x,y,r);
-c.stroke();
-
-c.font='17px Georgia';
-c.textAlign='center';
-c.fillStyle='#f8e6ed';
-c.shadowColor='#000';
-c.shadowBlur=7;
-c.fillText(p.name,x,y+r+23);
-c.shadowBlur=0;
-}
-  function draw(t){
-c.setTransform(dpr,0,0,dpr,0,0);
-c.fillStyle='#03040b';
-c.fillRect(0,0,width,height);
-
-c.translate(width/2,height/2);
-c.scale(scale,scale);
-c.translate(-cam.x,-cam.y);
-
-glow(900,650,900,[
-[0,'#32223e77'],[.5,'#18244244'],[1,'#03040b00']
-]);
-
-glow(1850,1100,850,[
-[0,'#213d6244'],[1,'#03040b00']
-]);
-
-for(let s of stars){
-c.fillStyle=`rgba(205,220,255,${s.b*(.85+.15*Math.sin(t*.001+s.phase))})`;
-circle(s.x,s.y,s.r);
-c.fill();
-}
-
-for(let d of dust){
-c.fillStyle='#c9a99055';
-circle(d.x,d.y,d.s);
-c.fill();
-}
-
-for(let p of planets){
-c.strokeStyle='#b7c4e22e';
-c.lineWidth=1.5;
-c.beginPath();
-c.ellipse(center.x,center.y,p.rx,p.ry,0,0,Math.PI*2);
-c.stroke();
-}
-
-sun(t);
-
-hits=[{
-x:center.x,y:center.y,r:90,
-name:'Heart',paragraphs:sunStory
-}];
-
-for(let i=0;i<planets.length;i++){
-let p=planets[i];
-let a=p.a+t*.000025/(1+i*.18);
-let x=center.x+Math.cos(a)*p.rx;
-let y=center.y+Math.sin(a)*p.ry;
-planet(p,x,y);
-hits.push({...p,x,y});
-}
-
-requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-
-/* CAMERA */
-
-function world(x,y){
-return{
-x:cam.x+(x-width/2)/scale,
-y:cam.y+(y-height/2)/scale
-};
-}
-
-function clamp(){
-cam.x=Math.max(0,Math.min(W,cam.x));
-cam.y=Math.max(0,Math.min(H,cam.y));
-}
-
-function zoomAt(f,x=width/2,y=height/2){
-const before=world(x,y);
-scale=Math.max(base*.65,Math.min(base*2.8,scale*f));
-const after=world(x,y);
-cam.x+=before.x-after.x;
-cam.y+=before.y-after.y;
-clamp();
-}
-
-function home(){
-cam={x:center.x,y:center.y};
-scale=base;
-}
-
-/* TOUCH AND DRAG */
-
-const pointers=new Map();
-let lastPinchDistance=0;
-let lastPinchCenter=null;
-let drag=null;
-let moved=false;
-
-function distance(a,b){
-return Math.hypot(a.x-b.x,a.y-b.y);
-}
-
-function midpoint(a,b){
-return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-}
-
-canvas.addEventListener('pointerdown',e=>{
-if(modal)return;
-canvas.setPointerCapture(e.pointerId);
-pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-
-if(pointers.size===1){
-drag={
-id:e.pointerId,
-x:e.clientX,y:e.clientY,
-sx:e.clientX,sy:e.clientY
-};
-moved=false;
-}
-
-if(pointers.size===2){
-const pts=[...pointers.values()];
-lastPinchDistance=distance(pts[0],pts[1]);
-lastPinchCenter=midpoint(pts[0],pts[1]);
-drag=null;
-moved=true;
-}
-});
-
-canvas.addEventListener('pointermove',e=>{
-if(!pointers.has(e.pointerId))return;
-pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-
-if(pointers.size>=2){
-const pts=[...pointers.values()];
-const dist=distance(pts[0],pts[1]);
-const mid=midpoint(pts[0],pts[1]);
-
-if(lastPinchDistance>0&&dist>0){
-zoomAt(dist/lastPinchDistance,mid.x,mid.y);
-}
-
-if(lastPinchCenter){
-cam.x-=(mid.x-lastPinchCenter.x)/scale;
-cam.y-=(mid.y-lastPinchCenter.y)/scale;
-clamp();
-}
-
-lastPinchDistance=dist;
-lastPinchCenter=mid;
-moved=true;
-return;
-}
-
-if(drag&&e.pointerId===drag.id){
-if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7){
-moved=true;
-}
-
-if(moved){
-cam.x-=(e.clientX-drag.x)/scale;
-cam.y-=(e.clientY-drag.y)/scale;
-clamp();
-}
-
-drag.x=e.clientX;
-drag.y=e.clientY;
-}
-});
-
-function releasePointer(e){
-if(!pointers.has(e.pointerId))return;
-
-if(pointers.size===1&&drag&&!moved&&e.type==='pointerup'){
-const q=world(e.clientX,e.clientY);
-let chosen=null;
-let best=Infinity;
-
-for(const p of hits){
-const d=Math.hypot(q.x-p.x,q.y-p.y);
-const tolerance=Math.max(p.r+10,22/scale);
-
-if(d<tolerance&&d<best){
-chosen=p;
-best=d;
-}
-}
-
-if(chosen)openChapter(chosen);
-}
-
-pointers.delete(e.pointerId);
-drag=null;
-lastPinchDistance=0;
-lastPinchCenter=null;
-
-if(pointers.size===1){
-const [id,p]=[...pointers.entries()][0];
-drag={id,x:p.x,y:p.y,sx:p.x,sy:p.y};
-moved=true;
-}
-}
-
-canvas.addEventListener('pointerup',releasePointer);
-canvas.addEventListener('pointercancel',releasePointer);
-
-canvas.addEventListener('wheel',e=>{
-e.preventDefault();
-if(!modal){
-zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY);
-}
-},{passive:false});
-
-document.getElementById('plus').onclick=()=>zoomAt(1.3);
-document.getElementById('minus').onclick=()=>zoomAt(1/1.3);
-document.getElementById('home').onclick=home;
-
-/* STORY POPUPS */
-
-const overlay=document.getElementById('overlay');
-const panel=overlay.querySelector('.panel');
-const storyBody=document.getElementById('storyBody');
-const chapterTitle=document.getElementById('chapterTitle');
-
-let counterTimer=null;
-const anniversary=Date.parse('2026-01-02T00:00:00+05:30');
-
-function updateCounter(){
-const elapsed=Math.max(0,Date.now()-anniversary);
-const seconds=Math.floor(elapsed/1000);
-const days=Math.floor(seconds/86400);
-const hours=Math.floor(seconds/3600)%24;
-const minutes=Math.floor(seconds/60)%60;
-const secs=seconds%60;
-
-const values=[days,hours,minutes,secs];
-const ids=['days','hours','minutes','seconds'];
-
-ids.forEach((id,i)=>{
-const el=document.getElementById(id);
-if(el)el.textContent=String(values[i]).padStart(2,'0');
-});
-}
-
-function openChapter(p){
-if(modal)return;
-modal=true;
-
-chapterTitle.textContent=p.name;
-storyBody.innerHTML='';
-
-for(const line of p.paragraphs){
-const para=document.createElement('p');
-para.textContent=line;
-storyBody.appendChild(para);
-}
-
-if(p.name==='Infinity Love'){
-const counter=document.createElement('div');
-counter.id='counter';
-
-counter.innerHTML=`
-<div class="counterTitle">OUR LOVE COUNTER</div>
-<div class="counterGrid">
-<div class="counterCell">
-<div class="counterNumber" id="days">00</div>
-<div class="counterUnit">DAYS</div>
-</div>
-<div class="counterCell">
-<div class="counterNumber" id="hours">00</div>
-<div class="counterUnit">HOURS</div>
-</div>
-<div class="counterCell">
-<div class="counterNumber" id="minutes">00</div>
-<div class="counterUnit">MINUTES</div>
-</div>
-<div class="counterCell">
-<div class="counterNumber" id="seconds">00</div>
-<div class="counterUnit">SECONDS</div>
-</div>
-</div>
-<div class="counterDate">Since 2 January 2026</div>
-`;
-
-storyBody.prepend(counter);
-updateCounter();
-counterTimer=setInterval(updateCounter,1000);
-}
-
-panel.scrollTop=0;
-overlay.classList.add('open');
-}
-
-function closeChapter(){
-overlay.classList.remove('open');
-clearInterval(counterTimer);
-counterTimer=null;
-modal=false;
-}
-
-document.getElementById('close').onclick=closeChapter;
-
-overlay.addEventListener('click',e=>{
-if(e.target===overlay)closeChapter();
-});
-
-document.addEventListener('keydown',e=>{
-if(e.key==='Escape'&&modal)closeChapter();
-});
-</script>
+  <div id="loader"><div class="loader-ring"></div><div class="loader-text">Creating Our Universe</div></div>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+  <div class="vignette"></div>
+  <header class="hud-top" id="hud-top"><div class="hud-eyebrow">Made only for Shariyaa</div><h1 class="hud-title">Our Universe</h1></header>
+  <div class="hud-bottom" id="hud-bottom">
+    <div class="hud-hint"><span class="hud-dot"></span><span>Drag · Pinch to zoom · Tap any planet</span></div>
+    <div class="dock"><button class="dock-btn" id="zoom-out" aria-label="Zoom out">-</button><button class="dock-btn" id="reset-view">Our Sun</button><button class="dock-btn" id="zoom-in" aria-label="Zoom in">+</button></div>
+  </div>
+  <div class="chapter-overlay" id="chapter-overlay" role="dialog" aria-modal="true">
+    <div class="chapter-card" id="chapter-card">
+      <button class="close-btn" id="close-btn" aria-label="Close">&times;</button>
+      <span class="chapter-planet-tag" id="chapter-planet-tag"></span>
+      <h2 class="chapter-title" id="chapter-title"></h2>
+      <div class="chapter-divider"></div>
+      <div id="chapter-extra"></div>
+      <p class="chapter-body" id="chapter-body"></p>
+    </div>
+  </div>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const CHAPTERS = {
+      sun: { planet: 'Sun', title: 'Heart', accent: '#ffbe6b', glow: 'rgba(255, 164, 66, 0.30)', body: `I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life—then I confessed to you, and my whole world became bright. You became my universe and my life. You gave me the happiest moments of my life and made my life so much better. I love you so much, Shariyaa, and I hope you are with me forever.\n\nHappiest anniversary, babyyyyy—every single day with you feels like the warmth that keeps my whole world turning, and no matter how much time passes, my heart will always belong to you.` },
+      mercury: { planet: 'Mercury', title: 'Our Beginning', accent: '#cfc9c0', glow: 'rgba(195, 190, 180, 0.22)', body: `My life came to light the day we began to love each other. I never wanted to talk to anyone except you. You are my sweetest baby girl. I love you so much, and I hope our beginning never sees its end.\n\nFrom the very first spark between us, everything quiet in my world found its meaning, and I still fall for the way our story started all over again.` },
+      venus: { planet: 'Venus', title: 'Your Beauty', accent: '#f5cfa0', glow: 'rgba(245, 200, 130, 0.25)', body: `Her hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous. The way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.\n\nShe doesn't seem like she stepped out of poetry; she herself is poetry.\n\nFrom afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility. Her hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. The beauty of her would amaze all the other creations of God.\nNo doubt, she is the finest work of God.\nI love you so muchh.` },
+      earth: { planet: 'Earth', title: 'Our Memories', accent: '#6ec4ff', glow: 'rgba(82, 178, 255, 0.25)', body: `I laughed so much when I shared about "Mahasin's motions"—we laughed together and enjoyed together.\n\nMy best memory of ours and of my life is January 2, 2026, which made my life the brightest.` },
+      mars: { planet: 'Mars', title: 'My Promise', accent: '#f08762', glow: 'rgba(235, 112, 74, 0.26)', body: `My promise is that I will be yours forever—I will love you forever, marry you one day, and stay by your side until the very end, even dying with you if that is what forever means.\n\nNo matter what seasons change or how heavy life gets, I am not walking away. I want to build a real life with you, take your name as my wife, and keep choosing you in every lifetime.` },
+      jupiter: { planet: 'Jupiter', title: 'Things I Love About You', accent: '#e2b285', glow: 'rgba(222, 165, 110, 0.24)', body: `I hate a lot of things, but I don't particularly like anything except you. You are the woman I love. I love your hair, I love your voice, I love your sneezes, I love your cough, I love your breath, I love every inch of you. I love when you command me, I love when you get angry, and I love when you get sad and I have to make you happy. I love YOU.` },
+      saturn: { planet: 'Saturn', title: 'Our Future', accent: '#ebd09a', glow: 'rgba(235, 202, 138, 0.24)', body: `I imagined our whole future and marriage together—how we will build our home and our marriage, and how we will tour around the world and go to your favorite place, Istanbul. I hope we have the happiest marriage and death together.` },
+      uranus: { planet: 'Uranus', title: 'Infinity Love', accent: '#82eaf2', glow: 'rgba(110, 226, 238, 0.25)', hasCounter: true, body: `Every second ticking up on this counter is proof that loving you isn't a phase—it's my permanent gravity. Even if time stretches past forever, my love for you will still be reaching further.` },
+      neptune: { planet: 'Neptune', title: 'Secret Surprise', accent: '#7aa6ff', glow: 'rgba(92, 140, 255, 0.28)', isSecret: true, intro: `You traveled all the way to the edge of our universe to find this hidden planet. Tap below when you're ready to unlock what's waiting inside.`, body: `(Reserved for Shariyaa's edit — add your secret surprise message here whenever you're ready.)` }
+    };
+
+    const container = document.getElementById('canvas-container');
+    const labelsLayer = document.getElementById('labels-layer');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020307);
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0, 26, 62);
+    camera.position.copy(DEFAULT_CAM_POS);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.24;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.055; controls.enablePan = false; controls.minDistance = 8.5; controls.maxDistance = 135; controls.rotateSpeed = 0.65; controls.zoomSpeed = 0.85;
+    const sunLight = new THREE.PointLight(0xffe4ba, 6.2, 320, 0.35);
+    sunLight.position.set(0, 0, 0);
+    scene.add(sunLight);
+    scene.add(new THREE.AmbientLight(0x161e36, 0.34));
+
+    function seededRandom(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+    function createCanvasTex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+    const milkyWayTex = createCanvasTex(1024, 512, (ctx, w, h) => {
+      const rnd = seededRandom(9001);
+      ctx.fillStyle = '#020307'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 420; i++) {
+        const x = rnd() * w, bandY = h * 0.52 + Math.sin(x / w * Math.PI * 2) * 34 + (rnd() - 0.5) * 95, r = 18 + rnd() * 78;
+        const g = ctx.createRadialGradient(x, bandY, 0, x, bandY, r);
+        const p = rnd();
+        g.addColorStop(0, p < 0.42 ? 'rgba(130,155,220,0.085)' : p < 0.78 ? 'rgba(225,212,196,0.065)' : 'rgba(165,118,92,0.055)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, bandY, r, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = 0; i < 120; i++) {
+        const x = rnd() * w, y = h * 0.52 + Math.sin(x / w * Math.PI * 2) * 34 + (rnd() - 0.5) * 36, r = 10 + rnd() * 32;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, 'rgba(4,5,10,0.34)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(360, 48, 32), new THREE.MeshBasicMaterial({ map: milkyWayTex, side: THREE.BackSide, depthWrite: false }));
+    skyDome.rotation.set(0.32, 0.4, -0.24);
+    scene.add(skyDome);
+
+    function createGlowSpriteTexture(c0, c1, c2) { return createCanvasTex(256, 256, (ctx, w, h) => { const g = ctx.createRadialGradient(w/2,h/2,2,w/2,h/2,w/2); g.addColorStop(0,c0); g.addColorStop(0.26,c1); g.addColorStop(0.6,c2); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h); }); }
+    function makePlanetTexture(type) {
+      return createCanvasTex(1024, 512, (ctx, w, h) => {
+        const rnd = seededRandom(type.charCodeAt(0) * 1337 + type.length * 91);
+        if (type === 'sun') {
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#ff8d1e'); g.addColorStop(0.5,'#ffc652'); g.addColorStop(1,'#ff7b14'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<1100;i++) { const x=rnd()*w,y=rnd()*h,r=4+rnd()*36,rg=ctx.createRadialGradient(x,y,0,x,y,r); rg.addColorStop(0,rnd()>0.42?'rgba(255,248,200,0.45)':'rgba(195,62,8,0.36)'); rg.addColorStop(1,'rgba(255,135,18,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+        } else if (type === 'mercury') {
+          ctx.fillStyle='#8b8680'; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<700;i++) { ctx.fillStyle=rnd()>0.5?'rgba(205,200,192,0.18)':'rgba(54,50,46,0.34)'; ctx.beginPath(); ctx.arc(rnd()*w,rnd()*h,2+rnd()*18,0,Math.PI*2); ctx.fill(); }
+        } else if (type === 'venus') {
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#c89e64'); g.addColorStop(0.5,'#edd09b'); g.addColorStop(1,'#b5864e'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<160;i++) { ctx.fillStyle=rnd()>0.5?'rgba(255,238,202,0.18)':'rgba(155,102,48,0.18)'; ctx.fillRect(0,rnd()*h,w,6+rnd()*28); }
+        } else if (type === 'earth') {
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#e6f2ff'); g.addColorStop(0.08,'#154c96'); g.addColorStop(0.5,'#0d3b7d'); g.addColorStop(0.92,'#154c96'); g.addColorStop(1,'#e6f2ff'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<140;i++) { ctx.fillStyle=rnd()>0.25?'rgba(48,136,78,0.86)':'rgba(176,152,102,0.72)'; ctx.beginPath(); ctx.ellipse(rnd()*w,44+rnd()*(h-88),14+rnd()*68,10+rnd()*38,rnd()*Math.PI,0,Math.PI*2); ctx.fill(); }
+          for (let i=0;i<220;i++) { ctx.fillStyle='rgba(255,255,255,0.28)'; ctx.beginPath(); ctx.ellipse(rnd()*w,rnd()*h,18+rnd()*72,4+rnd()*14,0,0,Math.PI*2); ctx.fill(); }
+        } else if (type === 'mars') {
+          const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#eadad0'); g.addColorStop(0.07,'#a84b30'); g.addColorStop(0.5,'#c96542'); g.addColorStop(0.93,'#964028'); g.addColorStop(1,'#eadad0'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<420;i++) { ctx.fillStyle=rnd()>0.45?'rgba(112,38,20,0.26)':'rgba(236,152,108,0.18)'; ctx.beginPath(); ctx.ellipse(rnd()*w,rnd()*h,8+rnd()*48,5+rnd()*24,rnd()*3,0,Math.PI*2); ctx.fill(); }
+        } else if (type === 'jupiter') {
+          const bands=['#c8a482','#e8d6bc','#9c6e4d','#dcc09e','#b87e58','#efe0c8','#895e42','#d2b492']; let y=0;
+          while(y<h){ const bh=10+rnd()*30; ctx.fillStyle=bands[Math.floor(rnd()*bands.length)]; ctx.fillRect(0,y,w,bh); ctx.fillStyle='rgba(255,248,236,0.10)'; ctx.fillRect(0,y,w,3); y+=bh; }
+          const rg=ctx.createRadialGradient(w*0.62,h*0.62,4,w*0.62,h*0.62,46); rg.addColorStop(0,'#a3422b'); rg.addColorStop(0.65,'#cb6e4b'); rg.addColorStop(1,'rgba(200,130,90,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.ellipse(w*0.62,h*0.62,56,28,0,0,Math.PI*2); ctx.fill();
+        } else if (type === 'saturn') {
+          const bands=['#dac296','#efe0c0','#bfa374','#e5d2a4','#ccb082','#f3e6ca']; let y=0;
+          while(y<h){ const bh=9+rnd()*26; ctx.fillStyle=bands[Math.floor(rnd()*bands.length)]; ctx.fillRect(0,y,w,bh); y+=bh; }
+        } else if (type === 'uranus') {
+          const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#a6f3f8'); g.addColorStop(0.5,'#68d5df'); g.addColorStop(1,'#92e8ef'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<75;i++) { ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.fillRect(0,rnd()*h,w,3+rnd()*10); }
+        } else if (type === 'neptune') {
+          const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#3a68e8'); g.addColorStop(0.5,'#2249ba'); g.addColorStop(1,'#315ad6'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+          for (let i=0;i<120;i++) { ctx.fillStyle=rnd()>0.5?'rgba(135,180,255,0.16)':'rgba(16,36,105,0.24)'; ctx.fillRect(0,rnd()*h,w,4+rnd()*18); }
+        }
+      });
+    }
+    function createSaturnRingTexture() { return createCanvasTex(512,32,(ctx,w,h)=>{ const g=ctx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(200,178,136,0)'); g.addColorStop(0.12,'rgba(195,172,130,0.48)'); g.addColorStop(0.28,'rgba(238,220,182,0.92)'); g.addColorStop(0.45,'rgba(182,160,122,0.74)'); g.addColorStop(0.52,'rgba(12,10,8,0.14)'); g.addColorStop(0.58,'rgba(228,208,168,0.82)'); g.addColorStop(0.84,'rgba(190,168,128,0.52)'); g.addColorStop(1,'rgba(180,158,120,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }); }
+
+    const starCount = 5200, starPositions = new Float32Array(starCount * 3), starColors = new Float32Array(starCount * 3);
+    const starPalette = [new THREE.Color(0xffffff), new THREE.Color(0xdbe8ff), new THREE.Color(0xfff1d6), new THREE.Color(0xffd9b0), new THREE.Color(0xb8d4ff)];
+    for (let i=0;i<starCount;i++) { const r=130+Math.random()*220, th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1); starPositions[i*3]=r*Math.sin(ph)*Math.cos(th); starPositions[i*3+1]=r*Math.sin(ph)*Math.sin(th); starPositions[i*3+2]=r*Math.cos(ph); const col=starPalette[Math.floor(Math.random()*starPalette.length)], b=0.6+Math.random()*0.4; starColors[i*3]=col.r*b; starColors[i*3+1]=col.g*b; starColors[i*3+2]=col.b*b; }
+    const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position',new THREE.BufferAttribute(starPositions,3)); starGeo.setAttribute('color',new THREE.BufferAttribute(starColors,3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ size:0.78, vertexColors:true, transparent:true, opacity:0.94, depthWrite:false }));
+    scene.add(stars);
+
+    const beltCount = 900, beltPositions = new Float32Array(beltCount * 3);
+    for (let i=0;i<beltCount;i++) { const a=Math.random()*Math.PI*2, d=23.1+(Math.random()-0.5)*2.2; beltPositions[i*3]=Math.cos(a)*d; beltPositions[i*3+1]=(Math.random()-0.5)*0.9; beltPositions[i*3+2]=Math.sin(a)*d; }
+    const beltGeo = new THREE.BufferGeometry(); beltGeo.setAttribute('position',new THREE.BufferAttribute(beltPositions,3));
+    const asteroidBelt = new THREE.Points(beltGeo, new THREE.PointsMaterial({ color:0xa89f94, size:0.24, transparent:true, opacity:0.58, depthWrite:false }));
+    scene.add(asteroidBelt);
+
+    const sunGroup = new THREE.Group(); scene.add(sunGroup);
+    const sunShell = new THREE.Mesh(new THREE.SphereGeometry(4.7,64,64), new THREE.MeshBasicMaterial({ map:makePlanetTexture('sun'), transparent:true, opacity:0.45, depthWrite:false, blending:THREE.AdditiveBlending }));
+    sunGroup.add(sunShell);
+    const sunCorona = new THREE.Sprite(new THREE.SpriteMaterial({ map:createGlowSpriteTexture('rgba(255,224,150,0.92)','rgba(255,140,42,0.42)','rgba(255,75,18,0.07)'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+    sunCorona.scale.set(24,24,1); sunGroup.add(sunCorona);
+
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(0,0.72); heartShape.bezierCurveTo(0,1.1,-0.5,1.5,-1.1,1.5); heartShape.bezierCurveTo(-1.95,1.5,-1.95,0.45,-1.95,0.45); heartShape.bezierCurveTo(-1.95,-0.45,-1.05,-1.2,0,-1.85); heartShape.bezierCurveTo(1.05,-1.2,1.95,-0.45,1.95,0.45); heartShape.bezierCurveTo(1.95,0.45,1.95,1.5,1.1,1.5); heartShape.bezierCurveTo(0.5,1.5,0,1.1,0,0.72);
+    const heartGeo = new THREE.ExtrudeGeometry(heartShape, { depth:0.68, bevelEnabled:true, bevelThickness:0.34, bevelSize:0.28, bevelSegments:8, curveSegments:32 });
+    heartGeo.center();
+    const heartMesh = new THREE.Mesh(heartGeo, new THREE.MeshStandardMaterial({ color:0xff2b55, emissive:0xff1c4a, emissiveIntensity:2.35, roughness:0.2, metalness:0.15 }));
+    heartMesh.scale.set(1.24,1.24,1.24); sunGroup.add(heartMesh);
+    const heartHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:createGlowSpriteTexture('rgba(255,95,125,0.85)','rgba(255,48,88,0.3)','rgba(0,0,0,0)'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+    heartHalo.scale.set(8.4,8.4,1); sunGroup.add(heartHalo);
+    const sunHit = new THREE.Mesh(new THREE.SphereGeometry(6.0,16,16), new THREE.MeshBasicMaterial({ visible:false }));
+    sunHit.userData = { id:'sun' }; sunGroup.add(sunHit);
+
+    const atmosphereVertexShader = `varying vec3 vNormalWorld; varying vec3 vViewDir; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vNormalWorld=normalize(mat3(modelMatrix)*normal); vViewDir=normalize(cameraPosition-wp.xyz); gl_Position=projectionMatrix*viewMatrix*wp; }`;
+    const atmosphereFragmentShader = `uniform vec3 uColor; uniform float uIntensity; varying vec3 vNormalWorld; varying vec3 vViewDir; void main(){ float f=pow(1.0-clamp(dot(vNormalWorld,vViewDir),0.0,1.0),3.2); gl_FragColor=vec4(uColor,f*uIntensity); }`;
+
+    const planetSpecs = [
+      { id:'mercury', name:'Mercury', chapter:'Our Beginning', radius:0.78, dist:9.4, speed:0.26, tilt:0.03, angle:0.85 },
+      { id:'venus', name:'Venus', chapter:'Your Beauty', radius:1.2, dist:13.0, speed:0.2, tilt:0.06, angle:2.25, atmo:0xf2c98c, atmoInt:0.42 },
+      { id:'earth', name:'Earth', chapter:'Our Memories', radius:1.3, dist:17.0, speed:0.15, tilt:0.41, angle:4.15, atmo:0x5ab8ff, atmoInt:0.68 },
+      { id:'mars', name:'Mars', chapter:'My Promise', radius:0.98, dist:20.8, speed:0.12, tilt:0.44, angle:5.55, atmo:0xe67c55, atmoInt:0.34 },
+      { id:'jupiter', name:'Jupiter', chapter:'Things I Love About You', radius:2.65, dist:27.6, speed:0.08, tilt:0.05, angle:1.42, atmo:0xe6be96, atmoInt:0.28 },
+      { id:'saturn', name:'Saturn', chapter:'Our Future', radius:2.2, dist:35.4, speed:0.06, tilt:0.46, angle:3.42, rings:true },
+      { id:'uranus', name:'Uranus', chapter:'Infinity Love', radius:1.58, dist:42.4, speed:0.045, tilt:1.2, angle:0.32, atmo:0x7ef0f5, atmoInt:0.55 },
+      { id:'neptune', name:'Neptune', chapter:'Secret Surprise', radius:1.52, dist:48.8, speed:0.036, tilt:0.48, angle:4.88, atmo:0x588aff, atmoInt:0.62 }
+    ];
+
+    const interactables = [sunHit], labelEntries = [], planets = [];
+    function createLabel(id, name, chapter) { const el=document.createElement('div'); el.className='planet-label'; el.innerHTML=`<span class="planet-label-name">${name}</span><span class="planet-label-chapter">${chapter}</span>`; labelsLayer.appendChild(el); return el; }
+    labelEntries.push({ el:createLabel('sun','Sun','Heart'), obj:sunGroup, offsetY:5.9 });
+    const saturnRingTex = createSaturnRingTexture();
+
+    planetSpecs.forEach(spec => {
+      const orbitMesh = new THREE.Mesh(new THREE.RingGeometry(spec.dist-0.05,spec.dist+0.05,160), new THREE.MeshBasicMaterial({ color:0xdbe6ff, side:THREE.DoubleSide, transparent:true, opacity:0.16, depthWrite:false }));
+      orbitMesh.rotation.x = Math.PI/2; scene.add(orbitMesh);
+      const pivot = new THREE.Group(); scene.add(pivot);
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(spec.radius,64,64), new THREE.MeshStandardMaterial({ map:makePlanetTexture(spec.id), roughness:spec.id==='earth'?0.52:0.78, metalness:0.06 }));
+      mesh.rotation.z = spec.tilt; pivot.add(mesh);
+      if (spec.atmo) pivot.add(new THREE.Mesh(new THREE.SphereGeometry(spec.radius*1.09,48,48), new THREE.ShaderMaterial({ vertexShader:atmosphereVertexShader, fragmentShader:atmosphereFragmentShader, uniforms:{ uColor:{value:new THREE.Color(spec.atmo)}, uIntensity:{value:spec.atmoInt||0.45} }, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false })));
+      if (spec.rings) {
+        const ringGeo = new THREE.RingGeometry(spec.radius*1.38,spec.radius*2.58,112), pos=ringGeo.attributes.position, uv=ringGeo.attributes.uv;
+        for (let i=0;i<pos.count;i++) { const d=Math.hypot(pos.getX(i),pos.getY(i)); uv.setXY(i,(d-spec.radius*1.38)/(spec.radius*(2.58-1.38)),0.5); }
+        const ringMesh = new THREE.Mesh(ringGeo, new THREE.MeshStandardMaterial({ map:saturnRingTex, transparent:true, opacity:0.94, side:THREE.DoubleSide, roughness:0.68, metalness:0.05 }));
+        ringMesh.rotation.x = Math.PI/2; ringMesh.rotation.y = 0.28; pivot.add(ringMesh);
+      }
+      const hitMesh = new THREE.Mesh(new THREE.SphereGeometry(Math.max(spec.radius*1.85,2.5),12,12), new THREE.MeshBasicMaterial({ visible:false }));
+      hitMesh.userData = { id:spec.id }; pivot.add(hitMesh); interactables.push(hitMesh);
+      pivot.position.set(Math.cos(spec.angle)*spec.dist,0,Math.sin(spec.angle)*spec.dist);
+      labelEntries.push({ el:createLabel(spec.id,spec.name,spec.chapter), obj:pivot, offsetY:spec.radius+1.2 });
+      planets.push({ spec, pivot, mesh, angle:spec.angle });
+    });
+
+    const overlay=document.getElementById('chapter-overlay'), card=document.getElementById('chapter-card'), tagEl=document.getElementById('chapter-planet-tag'), titleEl=document.getElementById('chapter-title'), extraEl=document.getElementById('chapter-extra'), bodyEl=document.getElementById('chapter-body'), closeBtn=document.getElementById('close-btn'), hudTop=document.getElementById('hud-top'), hudBottom=document.getElementById('hud-bottom');
+    let isOverlayOpen=false, counterTimer=null;
+    const START_TIME = new Date('2026-01-02T00:00:00+05:30').getTime();
+
+    function updateCounterDOM() {
+      const d=document.getElementById('cnt-days'), h=document.getElementById('cnt-hours'), m=document.getElementById('cnt-mins'), s=document.getElementById('cnt-secs');
+      if(!d)return;
+      const sec=Math.floor(Math.max(0,Date.now()-START_TIME)/1000);
+      d.textContent=String(Math.floor(sec/86400)).padStart(2,'0');
+      h.textContent=String(Math.floor((sec%86400)/3600)).padStart(2,'0');
+      m.textContent=String(Math.floor((sec%3600)/60)).padStart(2,'0');
+      s.textContent=String(sec%60).padStart(2,'0');
+    }
+
+    function openChapter(id) {
+      const ch=CHAPTERS[id]; if(!ch)return;
+      isOverlayOpen=true; card.style.setProperty('--card-accent',ch.accent); card.style.setProperty('--card-glow',ch.glow);
+      tagEl.textContent=ch.planet; titleEl.textContent=ch.title; extraEl.innerHTML=''; bodyEl.textContent='';
+      if(counterTimer){clearInterval(counterTimer);counterTimer=null;}
+      if(ch.hasCounter){
+        extraEl.innerHTML=`<div class="counter-box"><div class="counter-label">Loving you for</div><div class="counter-grid"><div class="counter-unit"><div class="counter-num" id="cnt-days">00</div><div class="counter-word">Days</div></div><div class="counter-unit"><div class="counter-num" id="cnt-hours">00</div><div class="counter-word">Hours</div></div><div class="counter-unit"><div class="counter-num" id="cnt-mins">00</div><div class="counter-word">Mins</div></div><div class="counter-unit"><div class="counter-num" id="cnt-secs">00</div><div class="counter-word">Secs</div></div></div><div class="counter-since">Since January 2, 2026 · 12:00 AM IST</div></div>`;
+        updateCounterDOM(); counterTimer=setInterval(updateCounterDOM,1000); bodyEl.textContent=ch.body;
+      } else if(ch.isSecret){
+        extraEl.innerHTML=`<div class="secret-wrap"><p class="chapter-body" style="text-align:center;">${ch.intro}</p><button class="secret-btn" id="reveal-secret-btn">Unlock Secret Surprise</button><div class="secret-content" id="secret-content"><p class="chapter-body">${ch.body}</p></div></div>`;
+        const btn=document.getElementById('reveal-secret-btn'), box=document.getElementById('secret-content');
+        btn.addEventListener('click',()=>{box.classList.add('revealed');btn.style.display='none';});
+      } else { bodyEl.textContent=ch.body; }
+      overlay.classList.add('open'); hudTop.style.opacity='0.2'; hudBottom.style.opacity='0'; controls.enabled=false;
+    }
+
+    function closeChapter() { isOverlayOpen=false; overlay.classList.remove('open'); hudTop.style.opacity='1'; hudBottom.style.opacity='1'; controls.enabled=true; if(counterTimer){clearInterval(counterTimer);counterTimer=null;} }
+    closeBtn.addEventListener('click',closeChapter);
+    overlay.addEventListener('click',(e)=>{if(e.target===overlay)closeChapter();});
+
+    let targetCamPos=null;
+    document.getElementById('zoom-in').addEventListener('click',()=>{const d=camera.position.clone().sub(controls.target).multiplyScalar(0.8);targetCamPos=controls.target.clone().add(d.normalize().multiplyScalar(THREE.MathUtils.clamp(d.length(),controls.minDistance,controls.maxDistance)));});
+    document.getElementById('zoom-out').addEventListener('click',()=>{const d=camera.position.clone().sub(controls.target).multiplyScalar(1.24);targetCamPos=controls.target.clone().add(d.normalize().multiplyScalar(THREE.MathUtils.clamp(d.length(),controls.minDistance,controls.maxDistance)));});
+    document.getElementById('reset-view').addEventListener('click',()=>{targetCamPos=DEFAULT_CAM_POS.clone();});
+
+    const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
+    let downX=0,downY=0,downTime=0;
+    renderer.domElement.addEventListener('pointerdown',(e)=>{targetCamPos=null;downX=e.clientX;downY=e.clientY;downTime=performance.now();});
+    renderer.domElement.addEventListener('pointerup',(e)=>{
+      if(isOverlayOpen||Math.hypot(e.clientX-downX,e.clientY-downY)>10||performance.now()-downTime>360)return;
+      pointer.x=(e.clientX/window.innerWidth)*2-1; pointer.y=-(e.clientY/window.innerHeight)*2+1;
+      raycaster.setFromCamera(pointer,camera);
+      const hits=raycaster.intersectObjects(interactables,false);
+      if(hits.length>0&&hits[0].object.userData.id)openChapter(hits[0].object.userData.id);
+    });
+const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+      sunShell.rotation.y += dt * 0.08; sunShell.rotation.x += dt * 0.02;
+      const beat = 1 + Math.sin(t * 2.4) * 0.06 + Math.pow(Math.max(0, Math.sin(t * 1.2)), 6) * 0.05;
+      heartMesh.scale.set(1.24 * beat, 1.24 * beat, 1.24 * beat); heartMesh.rotation.y = Math.sin(t * 0.65) * 0.35; heartHalo.scale.set(8.4 * beat, 8.4 * beat, 1);
+      stars.rotation.y += dt * 0.003; asteroidBelt.rotation.y += dt * 0.035;
+      const mult = isOverlayOpen ? 0.15 : 1;
+      for (let i = 0; i < planets.length; i++) { const p = planets[i]; p.angle += p.spec.speed * dt * mult; p.pivot.position.set(Math.cos(p.angle) * p.spec.dist, 0, Math.sin(p.angle) * p.spec.dist); p.mesh.rotation.y += dt * 0.25; }
+      if (targetCamPos) { camera.position.lerp(targetCamPos, 0.1); if (camera.position.distanceTo(targetCamPos) < 0.15) targetCamPos = null; }
+      controls.update(); renderer.render(scene, camera);
+      const w = window.innerWidth, h = window.innerHeight;
+      for (let i = 0; i < labelEntries.length; i++) {
+        const item = labelEntries[i]; item.obj.getWorldPosition(tempVec); tempVec.y += item.offsetY; tempVec.project(camera);
+        if (tempVec.z > 1 || isOverlayOpen) { item.el.style.opacity = '0'; continue; }
+        const x = (tempVec.x * 0.5 + 0.5) * w, y = (-tempVec.y * 0.5 + 0.5) * h;
+        item.el.style.opacity = (x > -40 && x < w + 40 && y > -20 && y < h + 20) ? '1' : '0';
+        item.el.style.transform = `translate(-50%,-100%) translate(${x}px,${y}px)`;
+      }
+    }
+    window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+    animate();
+    window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 450); });
+  </script>
 </body>
 </html>
