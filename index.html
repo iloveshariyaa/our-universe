@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Our Universe — For Shariyaa</title>
+  <title>The Universe of Us — For Shariyaa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -12,13 +12,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
     #canvas-container { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
-    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at center, transparent 44%, rgba(0, 0, 0, 0.58) 100%); }
+    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at center, transparent 44%, rgba(0, 0, 0, 0.58) 100%); transition: background 1.4s ease, opacity 1.4s ease; }
+    body.sun-finale .vignette { background: radial-gradient(circle at center, rgba(255, 168, 70, 0.12) 12%, rgba(0, 0, 0, 0.92) 100%); }
+    #finale-particles { position: fixed; inset: 0; z-index: 19; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
+    body.sun-finale #finale-particles { opacity: 1; }
     .hud-top { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 5; text-align: center; pointer-events: none; padding: 0 20px; transition: opacity 0.5s ease; }
     .hud-eyebrow { font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: rgba(246, 242, 235, 0.6); margin-bottom: 5px; }
     .hud-title { font-family: 'Cinzel', serif; font-size: clamp(20px, 5vw, 32px); font-weight: 500; letter-spacing: 0.14em; color: #fffaf0; text-shadow: 0 0 28px rgba(255, 198, 122, 0.42); }
-    .hud-bottom { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity 0.45s ease; }
-    .hud-hint { pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(8, 10, 18, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(246, 242, 235, 0.78); white-space: nowrap; }
-    .hud-dot { width: 5px; height: 5px; border-radius: 50%; background: #ffcf86; box-shadow: 0 0 10px #ffcf86; }
+    .hud-bottom { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: calc(100vw - 24px); transition: opacity 0.45s ease; }
+    .hud-hint { pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(8, 10, 18, 0.68); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(246, 242, 235, 0.8); white-space: nowrap; }
+    .hud-save-sun { pointer-events: none; max-width: 520px; padding: 7px 16px; border-radius: 16px; background: rgba(18, 13, 8, 0.72); border: 1px solid rgba(243, 196, 120, 0.24); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(13px, 3.4vw, 15px); line-height: 1.35; text-align: center; color: rgba(255, 236, 198, 0.88); }
+    .hud-dot { width: 5px; height: 5px; border-radius: 50%; background: #ffcf86; box-shadow: 0 0 10px #ffcf86; flex-shrink: 0; }
     .dock { display: flex; align-items: center; gap: 8px; }
     .dock-btn { height: 38px; min-width: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(10, 13, 24, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff8eb; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; }
     .dock-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.18); }
@@ -28,13 +32,22 @@
     .planet-label-chapter { font-size: 9px; letter-spacing: 0.08em; color: rgba(255, 226, 178, 0.76); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98); margin-top: 2px; white-space: nowrap; }
     .chapter-overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom)); background: rgba(2, 3, 8, 0.68); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
     .chapter-overlay.open { opacity: 1; pointer-events: auto; }
-    .chapter-card { position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 26px; padding: 34px 26px 32px; background: radial-gradient(circle at 50% -10%, var(--card-glow, rgba(255, 188, 105, 0.22)), transparent 58%), linear-gradient(165deg, rgba(16, 18, 30, 0.95), rgba(7, 8, 15, 0.98)); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: translateY(28px) scale(0.95); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); user-select: text; -webkit-user-select: text; }
+    body.sun-finale .chapter-overlay.open { background: rgba(1, 1, 4, 0.84); }
+    .chapter-card { position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 26px; padding: 34px 26px 32px; background: radial-gradient(circle at 50% -10%, var(--card-glow, rgba(255, 188, 105, 0.22)), transparent 58%), linear-gradient(165deg, rgba(16, 18, 30, 0.95), rgba(7, 8, 15, 0.98)); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: translateY(28px) scale(0.95); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.2s ease, border-color 1.2s ease; user-select: text; -webkit-user-select: text; }
     .chapter-overlay.open .chapter-card { transform: translateY(0) scale(1); }
+    body.sun-finale .chapter-card { border-color: rgba(255, 198, 112, 0.38); box-shadow: 0 0 90px rgba(255, 148, 52, 0.28), 0 0 160px rgba(255, 58, 96, 0.16), 0 30px 90px rgba(0, 0, 0, 0.9); }
     .close-btn { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(14, 17, 29, 0.88); color: #fff; font-size: 21px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
     .chapter-planet-tag { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--card-accent, #f3c478); margin-bottom: 10px; display: inline-block; }
     .chapter-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 6vw, 34px); font-weight: 500; letter-spacing: 0.06em; line-height: 1.2; color: #fffaf2; margin-bottom: 18px; padding-right: 44px; }
     .chapter-divider { width: 56px; height: 1px; background: linear-gradient(90deg, var(--card-accent, #f3c478), transparent); margin-bottom: 22px; }
     .chapter-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 4.6vw, 22px); line-height: 1.72; color: rgba(248, 243, 234, 0.94); white-space: pre-line; }
+    .finale-banner { display: none; text-align: center; margin-bottom: 22px; padding: 18px 14px; border-radius: 18px; background: radial-gradient(circle at center, rgba(255, 195, 102, 0.22), rgba(255, 58, 98, 0.08) 70%, transparent); border: 1px solid rgba(255, 206, 128, 0.28); }
+    .finale-banner.active { display: block; }
+    .finale-heading { font-family: 'Cinzel', serif; font-size: clamp(18px, 4.8vw, 25px); font-weight: 600; letter-spacing: 0.16em; line-height: 1.35; background: linear-gradient(90deg, #ffd88a, #ff7a96, #ffe8b8); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 28px rgba(255, 178, 96, 0.35); opacity: 0; transform: translateY(14px) scale(0.96); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+    .finale-name { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(24px, 6vw, 32px); color: #fff4df; text-shadow: 0 0 24px rgba(255, 120, 148, 0.55); margin-top: 6px; opacity: 0; transform: translateY(12px); transition: opacity 1.1s ease 0.55s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s; }
+    .finale-banner.reveal .finale-heading, .finale-banner.reveal .finale-name { opacity: 1; transform: translateY(0) scale(1); }
+    .chapter-body.finale-letter { opacity: 0; transform: translateY(16px); transition: opacity 1.4s ease 1.15s, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.15s; }
+    .chapter-body.finale-letter.reveal { opacity: 1; transform: translateY(0); }
     .counter-box { margin: 18px 0 24px; padding: 20px 14px; border-radius: 18px; background: linear-gradient(145deg, rgba(114, 224, 232, 0.09), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(130, 230, 238, 0.24); text-align: center; }
     .counter-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(162, 238, 245, 0.85); margin-bottom: 14px; }
     .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -43,9 +56,8 @@
     .counter-word { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(246, 242, 235, 0.58); margin-top: 4px; }
     .counter-since { margin-top: 12px; font-size: 11px; letter-spacing: 0.1em; color: rgba(246, 242, 235, 0.62); }
     .secret-wrap { text-align: center; padding: 8px 0 6px; }
-    .secret-btn { margin-top: 12px; padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(130, 175, 255, 0.45); background: linear-gradient(135deg, rgba(64, 118, 255, 0.28), rgba(110, 72, 255, 0.25)); color: #f4f7ff; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
-    .secret-content { margin-top: 22px; text-align: left; padding: 20px; border-radius: 16px; background: rgba(88, 128, 255, 0.08); border: 1px solid rgba(138, 175, 255, 0.24); display: none; animation: fadeUp 0.6s ease forwards; }
-    .secret-content.revealed { display: block; }
+    .secret-btn { margin-top: 22px; padding: 14px 28px; border-radius: 999px; border: 1px solid rgba(255, 206, 128, 0.65); background: linear-gradient(135deg, rgba(255, 166, 68, 0.34), rgba(255, 68, 112, 0.32)); color: #fff8eb; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 28px rgba(255, 168, 76, 0.42); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .secret-btn:active { transform: scale(0.96); }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     #loader { position: fixed; inset: 0; z-index: 50; background: #020307; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.9s ease, visibility 0.9s ease; }
     #loader.hidden { opacity: 0; visibility: hidden; }
@@ -55,12 +67,14 @@
   </style>
 </head>
 <body>
-  <div id="loader"><div class="loader-ring"></div><div class="loader-text">Creating Our Universe</div></div>
+  <div id="loader"><div class="loader-ring"></div><div class="loader-text">Creating The Universe of Us</div></div>
   <div id="canvas-container"></div>
   <div id="labels-layer"></div>
+  <canvas id="finale-particles"></canvas>
   <div class="vignette"></div>
-  <header class="hud-top" id="hud-top"><div class="hud-eyebrow">Made only for Shariyaa</div><h1 class="hud-title">Our Universe</h1></header>
+  <header class="hud-top" id="hud-top"><div class="hud-eyebrow">Made only for Shariyaa</div><h1 class="hud-title">The Universe of Us</h1></header>
   <div class="hud-bottom" id="hud-bottom">
+    <div class="hud-save-sun">Explore our universe, my love, but save the Sun for last. The most special part of my heart is waiting for you there.</div>
     <div class="hud-hint"><span class="hud-dot"></span><span>Drag · Pinch to zoom · Tap any planet</span></div>
     <div class="dock"><button class="dock-btn" id="reset-view">Our Sun</button></div>
   </div>
@@ -70,6 +84,10 @@
       <span class="chapter-planet-tag" id="chapter-planet-tag"></span>
       <h2 class="chapter-title" id="chapter-title"></h2>
       <div class="chapter-divider"></div>
+      <div class="finale-banner" id="finale-banner">
+        <div class="finale-heading">HAPPIEST ANNIVERSARY, BABYYYYYY</div>
+        <div class="finale-name">Shariyaa</div>
+      </div>
       <div id="chapter-extra"></div>
       <p class="chapter-body" id="chapter-body"></p>
     </div>
@@ -84,29 +102,30 @@
         planet: 'Sun',
         title: 'Heart',
         accent: '#ffbe6b',
-        glow: 'rgba(255, 164, 66, 0.30)',
-        body: `I met you at a very broken time in my life. I was a normal, sad guy who boringly lived his life—then I confessed to you, and my whole world became bright. I wanted to die, I wanted to run, I wanted to disappear. I was barely surviving, but you gave me hope and encouraged me to live.\n\nYou became my universe and my life. You gave me the happiest moments of my life and made my life so much better. She is like an ocean, vast yet beautiful—and you love me, which is one thing I'm grateful for in my life.\n\nHappiest anniversary, babyyyyy — every single day with you feels like the warmth that keeps my whole world turning, and no matter how much time passes, my heart will always belong to you.\n\nI love you babyy`
+        glow: 'rgba(255, 164, 66, 0.36)',
+        isFinale: true,
+        body: `I met you at a very broken time in my life. I was just a normal, sad guy who was boringly living his life. Every day felt the same, and I never really expected anything beautiful to happen to me. Then I confessed my feelings to you, and my whole world became bright.\n\nYou became my universe and my life. You gave me the happiest moments of my life and made my life so much better. You brought happiness into places within me that had forgotten what happiness felt like. You made ordinary days feel special simply by being a part of them.\n\nBefore you, I was just living my life, but after you, I finally had someone who made me excited to live it. You became the reason behind so many of my smiles, the person I wanted to talk to, and the one I wished I could keep beside me forever.\n\nI love you so much, Shariyaa. More than I could ever properly express through words. No matter how many times I tell you that I love you, it will never feel like enough to explain how much you mean to me.\n\nI hope you stay with me forever. Through every beautiful moment, every difficult day, every argument and every new chapter of our lives, I hope we continue choosing each other. I hope we never give up on our story.\n\nHappiest anniversary, babyyyyyy!`
       },
       mercury: {
         planet: 'Mercury',
         title: 'Our Beginning',
         accent: '#cfc9c0',
         glow: 'rgba(195, 190, 180, 0.22)',
-        body: `My life came to light the day we began to love each other. I never wanted to talk to anyone except you. You are my sweetest baby girl. I love you so much, and I hope our beginning never sees its end.\n\nI thought girls like you only existed in fiction or dreams, and you proved me wrong. One of my favorite habits of yours is how you proved me wrong in so many things. From the very first spark between us, everything quiet in my world found its meaning, and I still fall for the way our story started all over again.`
+        body: `My life came to light the day we began to love each other. From that moment, I never wanted to talk to anyone except you. Whenever something happened in my life, whether it was something good, something bad, or something completely random, you were the first person I wanted to tell.\n\nYou are my sweetest baby girl. The one who made the beginning of our story so beautiful without even realizing it. Every conversation with you became something I looked forward to, and every moment spent talking to you became precious to me.\n\nI love you so much, and I hope our beginning never sees its end. I hope that even after years of being together, we still feel the same excitement, happiness, and love that we felt when our story first began.\n\nI want to keep falling in love with you, again and again, for the rest of my life.`
       },
       venus: {
         planet: 'Venus',
         title: 'Your Beauty',
         accent: '#f5cfa0',
         glow: 'rgba(245, 200, 130, 0.25)',
-        body: `She is like an ocean, vast yet beautiful. Her presence is enchanting, her personality is charming. Sometimes I feel like I'm talking to a dream, and if she is a dream, I never want to wake up. I keep falling for her again and again.\n\nHer hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous. The way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.\n\nShe doesn't seem like she stepped out of poetry; she herself is poetry. From afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility. Her hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. The beauty of her would amaze all the other creations of God. No doubt, she is the finest work of God.\n\nI love you so muchh.`
+        body: `Her hair flows like the wind. Her eyes glow brighter than the moon ever could. The radiance of her cheeks would put the stars to shame. The beauty of her smile makes nature itself jealous.\n\nThe way I see her whenever I close my eyes would make even my dreams envious of her. The way she finds her way into my dreams amazes even my subconscious mind. The way her voice melts my heart is beyond wonderful. The way she stays in my mind, morning and night, makes even my responsibilities worry.\n\nShe doesn't seem like she stepped out of poetry; she herself is poetry.\n\nFrom afar, I adore her. When I am close to her, I can hear my heartbeat race. When she laughs because of me, it feels as though my world has become lighter. In that moment, I feel as if I have fulfilled my responsibility.\n\nHer hands are softer than cotton and lighter than a cloud, yet they remain far beyond my reach. The beauty of her would amaze all the other creations of God.\n\nNo doubt, she is the finest work of God.\n\nI love you so muchh.`
       },
       earth: {
         planet: 'Earth',
         title: 'Our Memories',
         accent: '#6ec4ff',
         glow: 'rgba(82, 178, 255, 0.25)',
-        body: `I laughed so much when I shared about "Mahasin's motions"—we laughed together and enjoyed together.\n\nMy best memory of ours and of my life is January 2, 2026, which made my life the brightest. Before that, I needed a place to stay even though I had a home, and you became the ground I could finally stand on without falling apart.`
+        body: `One of the things I remember so fondly is how much we laughed together when I told you about "Mahasin's motions." We laughed together, enjoyed ourselves together, and made a memory out of something so simple.\n\nI love how even the smallest things can become unforgettable when I share them with you. It doesn't always take a grand moment to make me happy. Sometimes, just talking to you and laughing together is enough to make my entire day beautiful.\n\nBut my best memory of ours, and the best memory of my life, is January 2, 2026. The day that made my life brighter than it had ever been before.\n\nThat date will always hold a special place in my heart. It is not just a date on a calendar to me. It is the beginning of something I will always treasure, something that changed my life in the most beautiful way.\n\nIf I could keep every memory of ours somewhere safe forever, I would. Because every memory with you is a little piece of our story, and I never want to lose a single piece of it.`
       },
       mars: {
         planet: 'Mars',
@@ -120,14 +139,14 @@
         title: 'Things I Love About You',
         accent: '#e2b285',
         glow: 'rgba(222, 165, 110, 0.24)',
-        body: `I hate a lot of things, but I don't particularly like anything except you. You are the woman I love. I love your hair, I love your voice, I love your sneezes, I love your cough, I love your breath, I love every inch of you. I love when you command me, I love when you get angry, and I love when you get sad and I have to make you happy.\n\nYou became another mother to me. You understood me where my family didn't, and I love the way you prove my doubts wrong every single time. I love YOU.`
+        body: `I hate a lot of things, but I don't particularly like anything the way I love you.\n\nYou are the woman I love.\n\nI love your hair. I love your voice. I love your sneezes. I love your cough. I love your breath. I love every inch of you.\n\nI love when you command me. I love when you get angry. I love when you get sad and I have to make you happy again.\n\nI love your happiness, your little expressions, your laughter, and the way you talk to me. I love the little things about you that you might not even notice about yourself.\n\nI don't just love the beautiful and perfect parts of you. I love every version of you. The happy you, the angry you, the emotional you, the quiet you, and the you who needs someone to make everything feel better.\n\nI love YOU. Not just a part of you, not just certain things about you, but you as a whole.\n\nIf someone asked me to name everything I love about you, I could spend my entire life answering that question and still have more to say.`
       },
       saturn: {
         planet: 'Saturn',
         title: 'Our Future',
         accent: '#ebd09a',
         glow: 'rgba(235, 202, 138, 0.24)',
-        body: `I imagined our whole future and marriage together—how we will build our home and our marriage, and how we will tour around the world and go to your favorite place, Istanbul. I hope we have the happiest marriage and death together.\n\nI still can't believe I get to wake up next to a dream that actually stayed. Every place we visit will only feel real because you're holding my hand.`
+        body: `I have imagined our whole future and marriage together. I have imagined how we will build our home, celebrate our marriage, and create a beautiful life together.\n\nI have imagined us travelling around the world, visiting different countries, exploring beautiful places, and making memories wherever we go. And of course, I have imagined taking you to your favourite place, Istanbul.\n\nI want to experience the world with you. I want us to wake up beside each other, share our meals, laugh at silly things, and return home to each other after every long day.\n\nI hope we have the happiest marriage. I hope our home is filled with love, peace, laughter, and countless beautiful memories.\n\nI want to grow old with you. I want us to look back at everything we have been through and smile at how far we have come together.\n\nAnd when our time in this world finally comes to an end, I hope we are together, having lived the beautiful life we once dreamed about.`
       },
       uranus: {
         planet: 'Uranus',
@@ -135,16 +154,15 @@
         accent: '#82eaf2',
         glow: 'rgba(110, 226, 238, 0.25)',
         hasCounter: true,
-        body: `Every second ticking up on this counter is proof that loving you isn't a phase—it's my permanent gravity. Even if time stretches past forever, my love for you will still be reaching further.\n\nI keep falling for you again and again, and being loved by you is one thing I will be grateful for in my life until my last breath.`
+        body: `Every second that passes is another second of our story. Every minute, every hour, and every day brings another little piece of our forever.\n\nI wish I could stop time whenever I am with you, just so I could stay in that moment a little longer. But even as time keeps moving, my love for you keeps growing.\n\nIf I had an infinity of lifetimes, I would still want to spend every single one of them loving you. If I had a thousand universes to choose from, I would always choose the one where you exist.\n\nYou are my infinity, Shariyaa. And I hope our love continues beyond every number this counter can ever reach.`
       },
       neptune: {
         planet: 'Neptune',
-        title: 'Secret Surprise',
+        title: 'One Last Secret',
         accent: '#7aa6ff',
         glow: 'rgba(92, 140, 255, 0.28)',
-        isSecret: true,
-        intro: `You traveled all the way to the edge of our universe to find this hidden planet. Tap below when you're ready to unlock what's waiting inside.`,
-        body: `If you're a dream, I never want to wake up—and thank you for saving me when I wanted to disappear. (Reserved for Shariyaa's edit — add your secret surprise message here whenever you're ready.)`
+        isSecretFinale: true,
+        body: `If I could give you one thing, it would be the ability to see yourself through my eyes. Only then would you understand how beautiful, precious, and irreplaceable you are to me.\n\nAnd if you ever wonder how much you mean to me, remember that I created an entire universe just to tell you.\n\nBut there is still one thing waiting for you.\n\nGo back and open the Sun, my love.`
       }
     };
 
@@ -168,7 +186,8 @@
     const sunLight = new THREE.PointLight(0xffe9c7, 8.5, 360, 0.25);
     sunLight.position.set(0, 0, 0);
     scene.add(sunLight);
-    scene.add(new THREE.AmbientLight(0x4b5d8a, 0.95));
+    const ambientLight = new THREE.AmbientLight(0x4b5d8a, 0.95);
+    scene.add(ambientLight);
     const rimLight = new THREE.DirectionalLight(0xa8c6ff, 0.85);
     rimLight.position.set(-40, 50, 45);
     scene.add(rimLight);
@@ -258,7 +277,8 @@
     heartShape.moveTo(0,0.72); heartShape.bezierCurveTo(0,1.1,-0.5,1.5,-1.1,1.5); heartShape.bezierCurveTo(-1.95,1.5,-1.95,0.45,-1.95,0.45); heartShape.bezierCurveTo(-1.95,-0.45,-1.05,-1.2,0,-1.85); heartShape.bezierCurveTo(1.05,-1.2,1.95,-0.45,1.95,0.45); heartShape.bezierCurveTo(1.95,0.45,1.95,1.5,1.1,1.5); heartShape.bezierCurveTo(0.5,1.5,0,1.1,0,0.72);
     const heartGeo = new THREE.ExtrudeGeometry(heartShape, { depth:0.68, bevelEnabled:true, bevelThickness:0.34, bevelSize:0.28, bevelSegments:8, curveSegments:32 });
     heartGeo.center();
-    const heartMesh = new THREE.Mesh(heartGeo, new THREE.MeshStandardMaterial({ color:0xff2b55, emissive:0xff1c4a, emissiveIntensity:2.35, roughness:0.2, metalness:0.15 }));
+    const heartMat = new THREE.MeshStandardMaterial({ color:0xff2b55, emissive:0xff1c4a, emissiveIntensity:2.35, roughness:0.2, metalness:0.15 });
+    const heartMesh = new THREE.Mesh(heartGeo, heartMat);
     heartMesh.scale.set(1.24,1.24,1.24); sunGroup.add(heartMesh);
     const heartHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:createGlowSpriteTexture('rgba(255,95,125,0.85)','rgba(255,48,88,0.3)','rgba(0,0,0,0)'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
     heartHalo.scale.set(8.4,8.4,1); sunGroup.add(heartHalo);
@@ -276,7 +296,7 @@
       { id:'jupiter', name:'Jupiter', chapter:'Things I Love About You', radius:2.72, dist:29.2, speed:0.08, tilt:0.05, angle:1.42, atmo:0xe6be96, atmoInt:0.32 },
       { id:'saturn', name:'Saturn', chapter:'Our Future', radius:2.25, dist:37.2, speed:0.06, tilt:0.46, angle:3.42, rings:true },
       { id:'uranus', name:'Uranus', chapter:'Infinity Love', radius:1.64, dist:44.4, speed:0.045, tilt:1.2, angle:0.32, atmo:0x7ef0f5, atmoInt:0.58 },
-      { id:'neptune', name:'Neptune', chapter:'Secret Surprise', radius:1.58, dist:51.0, speed:0.036, tilt:0.48, angle:4.88, atmo:0x588aff, atmoInt:0.66 }
+      { id:'neptune', name:'Neptune', chapter:'One Last Secret', radius:1.58, dist:51.0, speed:0.036, tilt:0.48, angle:4.88, atmo:0x588aff, atmoInt:0.66 }
     ];
 
     const interactables = [sunHit], labelEntries = [], planets = [];
@@ -304,9 +324,19 @@
       planets.push({ spec, pivot, mesh, angle:spec.angle });
     });
 
-    const overlay=document.getElementById('chapter-overlay'), card=document.getElementById('chapter-card'), tagEl=document.getElementById('chapter-planet-tag'), titleEl=document.getElementById('chapter-title'), extraEl=document.getElementById('chapter-extra'), bodyEl=document.getElementById('chapter-body'), closeBtn=document.getElementById('close-btn'), hudTop=document.getElementById('hud-top'), hudBottom=document.getElementById('hud-bottom');
-    let isOverlayOpen=false, counterTimer=null;
+    const overlay=document.getElementById('chapter-overlay'), card=document.getElementById('chapter-card'), tagEl=document.getElementById('chapter-planet-tag'), titleEl=document.getElementById('chapter-title'), extraEl=document.getElementById('chapter-extra'), bodyEl=document.getElementById('chapter-body'), finaleBanner=document.getElementById('finale-banner'), closeBtn=document.getElementById('close-btn'), hudTop=document.getElementById('hud-top'), hudBottom=document.getElementById('hud-bottom');
+    let isOverlayOpen=false, isSunFinale=false, counterTimer=null, finaleRevealTimer=null;
     const START_TIME = new Date('2026-01-02T00:00:00+05:30').getTime();
+
+    const pCanvas = document.getElementById('finale-particles');
+    const pCtx = pCanvas.getContext('2d');
+    const particles = Array.from({ length: 68 }, () => ({
+      x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 3.2,
+      vy: 0.0006 + Math.random() * 0.0014, vx: (Math.random() - 0.5) * 0.0008,
+      gold: Math.random() > 0.36, phase: Math.random() * Math.PI * 2
+    }));
+    function resizeParticles() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+    resizeParticles();
 
     function updateCounterDOM() {
       const d=document.getElementById('cnt-days'), h=document.getElementById('cnt-hours'), m=document.getElementById('cnt-mins'), s=document.getElementById('cnt-secs');
@@ -320,51 +350,106 @@
 
     function openChapter(id) {
       const ch=CHAPTERS[id]; if(!ch)return;
-      isOverlayOpen=true; card.style.setProperty('--card-accent',ch.accent); card.style.setProperty('--card-glow',ch.glow);
+      isOverlayOpen=true; isSunFinale=Boolean(ch.isFinale);
+      card.style.setProperty('--card-accent',ch.accent); card.style.setProperty('--card-glow',ch.glow);
       tagEl.textContent=ch.planet; titleEl.textContent=ch.title; extraEl.innerHTML=''; bodyEl.textContent='';
+      finaleBanner.classList.remove('active','reveal');
+      bodyEl.classList.remove('finale-letter','reveal');
+      document.body.classList.toggle('sun-finale', isSunFinale);
       if(counterTimer){clearInterval(counterTimer);counterTimer=null;}
+      if(finaleRevealTimer){clearTimeout(finaleRevealTimer);finaleRevealTimer=null;}
+
       if(ch.hasCounter){
         extraEl.innerHTML=`<div class="counter-box"><div class="counter-label">Loving you for</div><div class="counter-grid"><div class="counter-unit"><div class="counter-num" id="cnt-days">00</div><div class="counter-word">Days</div></div><div class="counter-unit"><div class="counter-num" id="cnt-hours">00</div><div class="counter-word">Hours</div></div><div class="counter-unit"><div class="counter-num" id="cnt-mins">00</div><div class="counter-word">Mins</div></div><div class="counter-unit"><div class="counter-num" id="cnt-secs">00</div><div class="counter-word">Secs</div></div></div><div class="counter-since">Since January 2, 2026 · 12:00 AM IST</div></div>`;
         updateCounterDOM(); counterTimer=setInterval(updateCounterDOM,1000); bodyEl.textContent=ch.body;
-      } else if(ch.isSecret){
-        extraEl.innerHTML=`<div class="secret-wrap"><p class="chapter-body" style="text-align:center;">${ch.intro}</p><button class="secret-btn" id="reveal-secret-btn">Unlock Secret Surprise</button><div class="secret-content" id="secret-content"><p class="chapter-body">${ch.body}</p></div></div>`;
-        const btn=document.getElementById('reveal-secret-btn'), box=document.getElementById('secret-content');
-        btn.addEventListener('click',()=>{box.classList.add('revealed');btn.style.display='none';});
+      } else if(ch.isSecretFinale){
+        bodyEl.textContent=ch.body;
+        extraEl.innerHTML=`<div class="secret-wrap"><button class="secret-btn" id="take-me-sun-btn">Take Me to the Sun</button></div>`;
+        document.getElementById('take-me-sun-btn').addEventListener('click',()=>{
+          closeChapter();
+          targetCamPos = new THREE.Vector3(0, 7, 16);
+          setTimeout(()=>openChapter('sun'), 420);
+        });
+      } else if(ch.isFinale){
+        finaleBanner.classList.add('active');
+        bodyEl.classList.add('finale-letter');
+        bodyEl.textContent=ch.body;
+        finaleRevealTimer=setTimeout(()=>{
+          finaleBanner.classList.add('reveal');
+          bodyEl.classList.add('reveal');
+        }, 120);
       } else { bodyEl.textContent=ch.body; }
       card.scrollTop = 0;
       overlay.classList.add('open'); hudTop.style.opacity='0.2'; hudBottom.style.opacity='0'; controls.enabled=false;
     }
 
-    function closeChapter() { isOverlayOpen=false; overlay.classList.remove('open'); hudTop.style.opacity='1'; hudBottom.style.opacity='1'; controls.enabled=true; if(counterTimer){clearInterval(counterTimer);counterTimer=null;} }
+    function closeChapter() {
+      isOverlayOpen=false; isSunFinale=false;
+      document.body.classList.remove('sun-finale');
+      finaleBanner.classList.remove('active','reveal');
+      bodyEl.classList.remove('finale-letter','reveal');
+      overlay.classList.remove('open'); hudTop.style.opacity='1'; hudBottom.style.opacity='1'; controls.enabled=true;
+      if(counterTimer){clearInterval(counterTimer);counterTimer=null;}
+      if(finaleRevealTimer){clearTimeout(finaleRevealTimer);finaleRevealTimer=null;}
+    }
     closeBtn.addEventListener('click',closeChapter);
     overlay.addEventListener('click',(e)=>{if(e.target===overlay)closeChapter();});
 
     let targetCamPos=null;
     document.getElementById('reset-view').addEventListener('click',()=>{targetCamPos=DEFAULT_CAM_POS.clone();});
-
-    const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
-    let downX=0,downY=0,downTime=0;
-    renderer.domElement.addEventListener('pointerdown',(e)=>{targetCamPos=null;downX=e.clientX;downY=e.clientY;downTime=performance.now();});
-    renderer.domElement.addEventListener('pointerup',(e)=>{
-      if(isOverlayOpen||Math.hypot(e.clientX-downX,e.clientY-downY)>10||performance.now()-downTime>360)return;
-      pointer.x=(e.clientX/window.innerWidth)*2-1; pointer.y=-(e.clientY/window.innerHeight)*2+1;
-      raycaster.setFromCamera(pointer,camera);
-      const hits=raycaster.intersectObjects(interactables,false);
-      if(hits.length>0&&hits[0].object.userData.id)openChapter(hits[0].object.userData.id);
+    const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+    let downX = 0, downY = 0, downTime = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => { targetCamPos = null; downX = e.clientX; downY = e.clientY; downTime = performance.now(); });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (isOverlayOpen || Math.hypot(e.clientX - downX, e.clientY - downY) > 10 || performance.now() - downTime > 360) return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1; pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactables, false);
+      if (hits.length > 0 && hits[0].object.userData.id) openChapter(hits[0].object.userData.id);
     });
-    
-const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
+
+    const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
       sunShell.rotation.y += dt * 0.08; sunShell.rotation.x += dt * 0.02;
-      const beat = 1 + Math.sin(t * 2.4) * 0.06 + Math.pow(Math.max(0, Math.sin(t * 1.2)), 6) * 0.05;
-      heartMesh.scale.set(1.24 * beat, 1.24 * beat, 1.24 * beat); heartMesh.rotation.y = Math.sin(t * 0.65) * 0.35; heartHalo.scale.set(8.4 * beat, 8.4 * beat, 1);
+
+      const beat = isSunFinale
+        ? 1 + Math.sin(t * 5.2) * 0.11 + Math.pow(Math.max(0, Math.sin(t * 2.6)), 8) * 0.14
+        : 1 + Math.sin(t * 2.4) * 0.06 + Math.pow(Math.max(0, Math.sin(t * 1.2)), 6) * 0.05;
+      heartMesh.scale.set(1.24 * beat, 1.24 * beat, 1.24 * beat);
+      heartMesh.rotation.y = Math.sin(t * 0.65) * 0.35;
+      heartMat.emissiveIntensity = isSunFinale ? 3.8 + (beat - 1) * 9 : 2.35;
+
+      const coronaScale = isSunFinale ? 34 + Math.sin(t * 3) * 2.5 : 24;
+      sunCorona.scale.set(coronaScale, coronaScale, 1);
+      sunCorona.material.opacity = isSunFinale ? 1 : 0.9;
+      heartHalo.scale.set((isSunFinale ? 12.2 : 8.4) * beat, (isSunFinale ? 12.2 : 8.4) * beat, 1);
+
+      stars.material.opacity = isSunFinale ? 0.26 : 0.94;
+      ambientLight.intensity = isSunFinale ? 0.25 : 0.95;
+      sunLight.intensity = isSunFinale ? 14.5 : 8.5;
+
       stars.rotation.y += dt * 0.003; asteroidBelt.rotation.y += dt * 0.035;
       const mult = isOverlayOpen ? 0.15 : 1;
       for (let i = 0; i < planets.length; i++) { const p = planets[i]; p.angle += p.spec.speed * dt * mult; p.pivot.position.set(Math.cos(p.angle) * p.spec.dist, 0, Math.sin(p.angle) * p.spec.dist); p.mesh.rotation.y += dt * 0.25; }
       if (targetCamPos) { camera.position.lerp(targetCamPos, 0.1); if (camera.position.distanceTo(targetCamPos) < 0.15) targetCamPos = null; }
       controls.update(); renderer.render(scene, camera);
+
+      if (isSunFinale) {
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        for (const pt of particles) {
+          pt.y -= pt.vy * (dt * 60);
+          pt.x += Math.sin(t * 1.6 + pt.phase) * pt.vx;
+          if (pt.y < -0.05) { pt.y = 1.05; pt.x = Math.random(); }
+          const alpha = 0.35 + 0.55 * Math.sin(t * 3.2 + pt.phase);
+          pCtx.beginPath();
+          pCtx.arc(pt.x * pCanvas.width, pt.y * pCanvas.height, pt.r, 0, Math.PI * 2);
+          pCtx.fillStyle = pt.gold ? `rgba(255,212,120,${alpha})` : `rgba(255,72,112,${alpha})`;
+          pCtx.fill();
+        }
+      }
+
       const w = window.innerWidth, h = window.innerHeight;
       const projected = [];
       for (let i = 0; i < labelEntries.length; i++) {
@@ -386,9 +471,11 @@ const clock = new THREE.Clock(), tempVec = new THREE.Vector3();
         cur.item.el.style.transform = `translate(-50%,-100%) translate(${cur.x}px,${cur.y}px)`;
       }
     }
-    window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+    window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); resizeParticles(); });
     animate();
     window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 450); });
   </script>
 </body>
 </html>
+
+    
